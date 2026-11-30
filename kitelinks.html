@@ -45,7 +45,8 @@
     {"@type": "Question", "name": "What happens if a link gets removed?", "acceptedAnswer": {"@type": "Answer", "text": "We check every link each month. If one disappears within 12 months, we replace it with a link of the same DR or higher, or refund that link."}},
     {"@type": "Question", "name": "Do you use PBNs or link farms?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every site we use has real organic traffic, publishes for real readers and gets checked by a person on our team. One link per domain per package."}},
     {"@type": "Question", "name": "How fast do backlinks affect rankings?", "acceptedAnswer": {"@type": "Answer", "text": "The first links usually go live within 14 days. Google tends to reflect them in 6 to 12 weeks. Competitive SaaS terms take 4 to 6 months of steady link building."}},
-    {"@type": "Question", "name": "Do you do SEO beyond links?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We run technical SEO, keyword research, content strategy and digital PR, so the pages your links point to can convert and rank."}}
+    {"@type": "Question", "name": "Do you do SEO beyond links?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We run technical SEO, keyword research, content strategy and digital PR, so the pages your links point to can convert and rank."}},
+    {"@type": "Question", "name": "Can you guarantee first-page rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google decides rankings. We guarantee what we control: the DR and traffic of every site, one link per domain, and a replacement if a link drops."}}
   ]
 }
 </script>
@@ -560,6 +561,41 @@ td.us .cell{color:var(--navy);font-weight:600}
 .custom-plan p{color:var(--ink-2);font-size:14.5px;margin-top:4px;max-width:640px}
 .compare-title{font-size:22px;font-weight:800;margin:0 0 18px}
 @media (max-width:980px){.plans{grid-template-columns:1fr;max-width:560px}}
+
+/* never box */
+.never{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:20px;padding:20px 24px;border-radius:20px;background:#FFF2F0;border:1px solid #FFD6D0}
+.never b{font-size:16px;margin-right:6px}
+.never span{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:600}
+.never .ico{width:15px;height:15px;color:#C8321F;stroke-width:2.8}
+/* single links */
+.single{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin:48px 0}
+.single-info{background:var(--navy);color:#fff;border-radius:24px;padding:30px;display:flex;flex-direction:column}
+.single-info h3{font-size:22px;font-weight:800}
+.single-info p{color:#C9D0EA;font-size:15px;margin-top:10px}
+.single-price{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.single-price strong{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--yellow)}
+.single-price span{color:#C9D0EA;font-size:14px}
+.single-info .svc-inc{margin-top:20px}
+.single-info .svc-inc li{color:#E3E8F8}
+.single-info .svc-inc .ico{color:#5BE08F}
+.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.calc h3{font-size:20px;font-weight:800}
+.calc label{display:block;font-weight:600;font-size:14px;margin:18px 0 8px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--blue-50);font:700 20px/1 var(--font);color:var(--blue);cursor:pointer}
+.qty button:hover{border-color:var(--blue)}
+.qty input{width:84px;height:46px;border-radius:12px;border:1.5px solid var(--line);text-align:center;font:700 18px var(--font);color:var(--navy)}
+.qty input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(30,79,240,.14)}
+.calc input[type=range]{width:100%;margin-top:14px;accent-color:var(--blue)}
+.calc-sum{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--blue-50);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.calc-sum span{color:var(--ink-2);font-size:14px}
+.calc-sum strong{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.calc-tip{min-height:44px;margin-top:12px;font-size:14px;color:var(--green);font-weight:600}
+.calc .btn{width:100%;margin-top:8px}
+.sub-title{font-size:22px;font-weight:800;margin:0 0 18px}
+.types{margin-top:56px}
+.types .sub-lead{color:var(--ink-2);margin:-8px 0 18px;max-width:640px}
+@media (max-width:980px){.single{grid-template-columns:1fr;max-width:620px}}
 </style>
 
 </head>
@@ -792,7 +828,7 @@ td.us .cell{color:var(--navy);font-weight:600}
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Article written for the host site's readers</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Free replacement if a link drops within 12 months</li>
           </ul>
-          <div class="svc-foot"><div class="langs"><span class="lang">DR 40-80</span><span class="lang">DO-FOLLOW</span></div><a href="#pricing" class="btn btn-ghost btn-sm">See packages</a></div>
+          <div class="svc-foot"><div class="langs"><span class="lang">GUEST POSTS</span><span class="lang">NICHE EDITS</span><span class="lang">LISTICLES</span></div><a href="#pricing" class="btn btn-ghost btn-sm">See packages</a></div>
         </div>
       </article>
       <!-- 2 -->
@@ -943,6 +979,24 @@ td.us .cell{color:var(--navy);font-weight:600}
         </div>
       </article>
     </div>
+
+    <div class="types" data-reveal>
+      <h3 class="sub-title">Guest post, link insertion or digital PR?</h3>
+      <p class="sub-lead">Most healthy SaaS link profiles use a mix. Here is how the three link types differ, so you know what you are buying.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Link types compared, scroll sideways on small screens">
+        <table style="table-layout:fixed">
+          <caption class="sr-only">Guest posts, link insertions and digital PR compared</caption><colgroup><col style="width:19%"><col style="width:27%"><col style="width:27%"><col style="width:27%"></colgroup>
+          <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">Guest post</th><th scope="col">Link insertion (niche edit)</th><th scope="col">Digital PR</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What it is</th><td class="us"><div class="cell">A new article written for the host site, with your link inside</div></td><td><div class="cell">Your link added to an article that already ranks and gets traffic</div></td><td><div class="cell">A data story pitched to journalists, who link to you in their coverage</div></td></tr>
+            <tr><th scope="row">Time to go live</th><td class="us"><div class="cell">7-14 days</div></td><td><div class="cell">3-7 days</div></td><td><div class="cell">6-8 weeks per campaign</div></td></tr>
+            <tr><th scope="row">Control over topic</th><td class="us"><div class="cell">Full, agreed with the editor</div></td><td><div class="cell">Limited to the existing article</div></td><td><div class="cell">Low, the journalist writes it</div></td></tr>
+            <tr><th scope="row">Best for</th><td class="us"><div class="cell">Steady authority growth, month after month</div></td><td><div class="cell">Pages already sitting on page 2</div></td><td><div class="cell">Big links from news and trade press</div></td></tr>
+            <tr><th scope="row">In our packages</th><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Included</div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Included</div></td><td><div class="cell"><span class="mark m-mid"><svg class="ico" aria-hidden="true"><use href="#i-dot"/></svg></span>Separate campaign</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1000,7 +1054,66 @@ td.us .cell{color:var(--navy);font-weight:600}
       <a href="#free-plan" class="btn btn-primary btn-sm" data-focus-quote>Build a custom package</a>
     </div>
 
-    <h3 class="compare-title" data-reveal>How we compare</h3>
+    <div class="never" data-reveal>
+      <b>Every package, never:</b>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>PBNs or link farms</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Automated outreach</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Sites that only exist to sell links</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Footer or sitewide links</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Ranking guarantees</span>
+    </div>
+
+    <div class="single" id="single-links">
+      <div class="single-info" data-reveal>
+        <h3>Just need a few links?</h3>
+        <p>Order single links with no monthly plan. Same rules as the packages: real traffic, one link per domain, and you approve the site first.</p>
+        <div class="single-price"><strong>$250</strong><span>per link, writing included</span></div>
+        <ul class="svc-inc">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>DR 40+ sites with real organic traffic</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Guest post or link insertion, your choice</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Same 12-month replacement</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>DR 70+ placements on request</li>
+        </ul>
+      </div>
+      <form class="calc" id="calc" data-reveal data-delay="1" onsubmit="return false" aria-labelledby="calc-title">
+        <h3 id="calc-title">Link cost calculator</h3>
+        <label for="calc-qty">How many links do you need?</label>
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="One link fewer">&minus;</button>
+          <input id="calc-qty" type="number" min="1" max="60" value="5" inputmode="numeric">
+          <button type="button" data-step="1" aria-label="One link more">+</button>
+        </div>
+        <input type="range" min="1" max="60" value="5" id="calc-range" aria-label="Number of links">
+        <div class="calc-sum"><span id="calc-line">5 single links &times; $250</span><strong id="calc-total">$1,250</strong></div>
+        <p class="calc-tip" id="calc-tip" aria-live="polite">No monthly plan needed below 10 links.</p>
+        <a href="#free-plan" class="btn btn-primary" data-focus-quote>Get a site list for these links</a>
+      </form>
+    </div>
+
+    <h3 class="sub-title" data-reveal>Compare packages</h3>
+    <div class="table-wrap" data-reveal tabindex="0" role="region" aria-label="Package comparison, scroll sideways on small screens" style="margin-bottom:48px">
+      <table style="table-layout:fixed">
+        <caption class="sr-only">Starter, Growth and Scale packages compared</caption><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Starter</th><th scope="col" class="us">Growth <span class="badge badge-yellow">Most picked</span></th><th scope="col">Scale</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Links per month</th><td><div class="cell"><b>10</b></div></td><td class="us"><div class="cell"><b>20</b></div></td><td><div class="cell"><b>30</b></div></td></tr>
+          <tr><th scope="row">Minimum DR</th><td><div class="cell"><b>40+</b></div></td><td class="us"><div class="cell"><b>50+</b></div></td><td><div class="cell"><b>60+</b></div></td></tr>
+          <tr><th scope="row">Minimum organic traffic</th><td><div class="cell"><b>2K+</b></div></td><td class="us"><div class="cell"><b>5K+</b></div></td><td><div class="cell"><b>10K+</b></div></td></tr>
+          <tr><th scope="row">Price per link</th><td><div class="cell"><b>$250</b></div></td><td class="us"><div class="cell"><b>$225</b></div></td><td><div class="cell"><b>$200</b></div></td></tr>
+          <tr><th scope="row">One link per domain, do-follow</th><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">You approve every site</th><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">Live link sheet</th><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">12-month link replacement</th><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">Keyword and target page plan</th><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">Technical SEO audit</th><td><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">On-page fixes for target pages</th><td><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">Content plan</th><td><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+          <tr><th scope="row">Dedicated SEO manager</th><td><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td class="us"><div class="cell"><span class="mark m-no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div></td><td><div class="cell"><span class="mark m-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="compare-title" data-reveal>How we compare with other options</h3>
     <div class="table-wrap" data-reveal tabindex="0" role="region" aria-label="Comparison table, scroll sideways on small screens">
       <table>
         <caption class="sr-only">Kitelinks compared with a link marketplace and a big SEO agency</caption>
@@ -1365,6 +1478,10 @@ td.us .cell{color:var(--navy);font-weight:600}
         <summary>Do you do SEO beyond links?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
         <div class="ans">Yes. We run technical SEO, keyword research, content strategy and digital PR, so the pages your links point to can convert and rank.</div>
       </details>
+      <details>
+        <summary>Can you guarantee first-page rankings?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">No, and be careful with anyone who does. Google decides rankings. We guarantee what we control: the DR and traffic of every site, one link per domain, and a replacement if a link drops.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -1542,6 +1659,27 @@ td.us .cell{color:var(--navy);font-weight:600}
   doc.querySelectorAll('[data-focus-quote]').forEach(function(a){
     a.addEventListener('click', function(){ setTimeout(function(){ if(!done.classList.contains('is-active')) focusStep(); }, 450); });
   });
+
+  // link cost calculator
+  var cq = doc.getElementById('calc-qty'), cr = doc.getElementById('calc-range');
+  if(cq){
+    var cl = doc.getElementById('calc-line'), ct = doc.getElementById('calc-total'), tip = doc.getElementById('calc-tip');
+    var money = function(n){ return '$' + n.toLocaleString('en-US'); };
+    var calc = function(v){
+      v = Math.max(1, Math.min(60, parseInt(v, 10) || 1));
+      cq.value = v; cr.value = v;
+      cl.textContent = v + (v === 1 ? ' single link' : ' single links') + ' \u00d7 $250';
+      ct.textContent = money(v * 250);
+      if(v < 10) tip.textContent = 'No monthly plan needed below 10 links.';
+      else if(v < 20) tip.textContent = 'Starter gives you 10 links a month at the same price, plus a keyword and target page plan.';
+      else if(v < 30) tip.textContent = 'Growth: 20 links a month for $4,500. That is $500 less than 20 single links.';
+      else tip.textContent = 'Scale: 30 links a month for $6,000. That is $1,500 less than 30 single links.';
+    };
+    cq.addEventListener('input', function(){ calc(cq.value); });
+    cr.addEventListener('input', function(){ calc(cr.value); });
+    doc.querySelectorAll('.qty button').forEach(function(b){ b.addEventListener('click', function(){ calc((parseInt(cq.value, 10) || 0) + (+b.getAttribute('data-step'))); }); });
+    calc(cq.value);
+  }
 
   // FAQ: one open at a time
   var details = doc.querySelectorAll('.faq details');
