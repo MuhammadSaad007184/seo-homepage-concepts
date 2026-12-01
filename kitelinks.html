@@ -99,6 +99,7 @@ section{scroll-margin-top:84px}
 .lang{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--blue-50);color:var(--blue-600);font:500 11px/1 var(--mono);letter-spacing:.04em}
 .badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:700 12px/1 var(--font)}
 .badge-yellow{background:var(--yellow-50);color:#7A5600;border:1px solid #FFE39A}
+thead th .badge{margin-left:8px;vertical-align:middle}
 .badge-blue{background:var(--blue-100);color:var(--blue-600)}
 .badge-green{background:var(--green-bg);color:var(--green)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
@@ -276,6 +277,7 @@ html:not(.js) .qdone{display:none}
 .city{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .city:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .city-tag{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:var(--blue)}
+.city-tag svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .city:nth-child(2) .city-tag{background:var(--navy)}
 .city:nth-child(3) .city-tag{background:#2F86D8}
 .city:nth-child(4) .city-tag{background:var(--yellow);color:var(--navy)}
@@ -449,8 +451,8 @@ td.us .cell{color:var(--navy);font-weight:600}
 
 /* cta */
 .cta{padding:0 0 104px}
-.cta-band{position:relative;overflow:hidden;background:var(--blue);border-radius:32px;padding:64px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.cta-band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.cta-band{position:relative;overflow:hidden;background:var(--blue) url(cta-network.svg) center/cover no-repeat;border-radius:32px;padding:64px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,64,204,.55),rgba(23,64,204,0) 60%)}
 .cta-band::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-120px;background:var(--yellow)}
 .cta-band > *{position:relative;z-index:1}
 .cta-band h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
@@ -634,6 +636,7 @@ td.us .cell{color:var(--navy);font-weight:600}
   <defs>
     <clipPath id="lz-top" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="100" height="50"/></clipPath><clipPath id="lz-bot" clipPathUnits="userSpaceOnUse"><rect x="0" y="50" width="100" height="50"/></clipPath><mask id="lz-mR" maskUnits="userSpaceOnUse" x="-60" y="-60" width="220" height="220"><rect x="-60" y="-60" width="220" height="220" fill="#fff"/><path d="M32 28H40A22 22 0 0 1 40 72H32A22 22 0 0 1 32 28Z" fill="none" stroke="#000" stroke-width="15" clip-path="url(#lz-top)"/></mask><mask id="lz-mL" maskUnits="userSpaceOnUse" x="-60" y="-60" width="220" height="220"><rect x="-60" y="-60" width="220" height="220" fill="#fff"/><path d="M39 41H77A9 9 0 0 1 77 59H39A9 9 0 0 1 39 41Z" fill="none" stroke="#000" stroke-width="15" clip-path="url(#lz-bot)"/></mask>
     <symbol id="i-logo" viewBox="0 0 100 100"><g transform="translate(53 47) rotate(-38) scale(.84) translate(-48 -50)" fill="none" stroke="#fff" stroke-width="8"><path d="M32 28H40A22 22 0 0 1 40 72H32A22 22 0 0 1 32 28Z" mask="url(#lz-mL)"/><path d="M39 41H77A9 9 0 0 1 77 59H39A9 9 0 0 1 39 41Z" mask="url(#lz-mR)"/></g></symbol>
+    <symbol id="i-n-hr" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 13.8c3 .2 5.4 2.2 5.4 5.2"/></symbol><symbol id="i-n-fin" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol><symbol id="i-n-dev" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol><symbol id="i-n-mk" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 3 5-6.5"/><path d="M15.5 7H19v3.5"/></symbol><symbol id="i-n-ai" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
@@ -1311,35 +1314,35 @@ td.us .cell{color:var(--navy);font-weight:600}
     </div>
     <div class="cities">
       <article class="city" data-reveal>
-        <span class="city-tag" aria-hidden="true">HR</span>
+        <span class="city-tag" aria-hidden="true"><svg><use href="#i-n-hr"/></svg></span>
         <h3>HR tech</h3><span class="ua">Payroll, ATS, onboarding</span>
         <div class="city-stat"><strong>420+</strong><span>publishers in our list</span></div>
         <p class="city-niche">Works best: HR blogs and careers media</p>
         <a href="#niches">HR tech link building <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="city" data-reveal data-delay="1">
-        <span class="city-tag" aria-hidden="true">FI</span>
+        <span class="city-tag" aria-hidden="true"><svg><use href="#i-n-fin"/></svg></span>
         <h3>Fintech</h3><span class="ua">Invoicing, payments, accounting</span>
         <div class="city-stat"><strong>380+</strong><span>publishers in our list</span></div>
         <p class="city-niche">Works best: data studies for finance press</p>
         <a href="#niches">Fintech link building <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="city" data-reveal data-delay="2">
-        <span class="city-tag" aria-hidden="true">DV</span>
+        <span class="city-tag" aria-hidden="true"><svg><use href="#i-n-dev"/></svg></span>
         <h3>Dev tools</h3><span class="ua">APIs, monitoring, DevOps</span>
         <div class="city-stat"><strong>290+</strong><span>publishers in our list</span></div>
         <p class="city-niche">Works best: tutorials and "best tools" lists</p>
         <a href="#niches">Dev tools link building <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="city" data-reveal data-delay="3">
-        <span class="city-tag" aria-hidden="true">MK</span>
+        <span class="city-tag" aria-hidden="true"><svg><use href="#i-n-mk"/></svg></span>
         <h3>Martech</h3><span class="ua">CRM, email, analytics</span>
         <div class="city-stat"><strong>510+</strong><span>publishers in our list</span></div>
         <p class="city-niche">Works best: marketing blogs and podcasts</p>
         <a href="#niches">Martech link building <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="city" data-reveal data-delay="4">
-        <span class="city-tag" aria-hidden="true">AI</span>
+        <span class="city-tag" aria-hidden="true"><svg><use href="#i-n-ai"/></svg></span>
         <h3>AI tools</h3><span class="ua">Assistants, agents, AI apps</span>
         <div class="city-stat"><strong>300+</strong><span>publishers in our list</span></div>
         <p class="city-niche">Works best: review sites and AI newsletters</p>
