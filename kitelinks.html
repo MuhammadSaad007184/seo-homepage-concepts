@@ -468,7 +468,8 @@ td.us .cell{color:var(--navy);font-weight:600}
 .cta-contacts a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);text-decoration:none}
 .cta-contacts .ci{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -4px rgba(30,79,240,.6)}
 .cta-contacts small{display:block;color:#9FB0DD;font-size:12.5px}
-.cta-contacts b{font-size:15.5px}
+.cta-contacts a > span{min-width:0}
+.cta-contacts b{font-size:15.5px;overflow-wrap:break-word}
 
 /* footer */
 .footer{background:var(--navy);color:#C9D0EA;padding:72px 0 32px;font-size:14.5px}
@@ -523,7 +524,8 @@ td.us .cell{color:var(--navy);font-weight:600}
   .summary{position:static}
   .posts{grid-template-columns:1fr 1fr}
   .faq-grid{grid-template-columns:1fr;gap:32px}
-  .cta-band{grid-template-columns:1fr;padding:48px}
+  .cta-band{grid-template-columns:minmax(0,1fr);padding:48px}
+  .cta-band::before{background:linear-gradient(180deg,rgba(8,16,48,.7),rgba(8,16,48,.35) 45%,rgba(8,16,48,0) 70%)}
   .sec-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:760px){
@@ -569,11 +571,18 @@ td.us .cell{color:var(--navy);font-weight:600}
   .cta-band{padding:36px 22px;border-radius:24px;background-size:auto 70%;background-position:70% bottom}
   .cta-band::before{background:linear-gradient(180deg,#0A1338 0%,#0A1338 31%,rgba(10,19,56,0) 52%)}
   .cta-band .btn{width:100%}
+  .cta-contacts a{padding:12px 14px;gap:12px}
+  .cta-contacts b{font-size:14.5px}
   .footer-top{grid-template-columns:1fr 1fr}
   .summary-score strong{font-size:60px}
   th,td{padding:14px 16px;font-size:14px}
   .faq summary{padding:18px;font-size:16px}
   .faq .ans{padding:0 18px 18px}
+}
+@media (max-width:380px){
+  .cta-contacts a{padding:12px;gap:10px}
+  .cta-contacts .ci{width:36px;height:36px;border-radius:10px}
+  .cta-contacts b{font-size:13.5px}
 }
 @media (max-width:359px){
   .header-right .btn{display:none}
@@ -1569,8 +1578,8 @@ td.us .cell{color:var(--navy);font-weight:600}
         <a href="#free-plan" class="btn btn-yellow" data-focus-quote>Get my free link plan <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="cta-contacts">
-        <a href="mailto:muneeb@linkzoneapp.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>muneeb@linkzoneapp.com</b></span></a>
-        <a href="mailto:muneebbacklinks@gmail.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>muneebbacklinks@gmail.com</b></span></a>
+        <a href="mailto:muneeb@linkzoneapp.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>muneeb@<wbr>linkzoneapp.com</b></span></a>
+        <a href="mailto:muneebbacklinks@gmail.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>muneebbacklinks@<wbr>gmail.com</b></span></a>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=167-169+Great+Portland+Street+London+W1W+5PF" target="_blank" rel="noopener"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>UK office (registered)</small><b>167-169 Great Portland Street, London W1W 5PF</b></span></a>
       </div>
     </div>
