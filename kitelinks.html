@@ -420,33 +420,31 @@ td.us .cell{color:var(--navy);font-weight:600}
 .faq details[open] .ans{animation:fadeUp .3s ease both}
 
 /* team */
-.team-nav{display:flex;gap:10px}
-.team-nav button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s,color .15s,background .15s}
-.team-nav button:hover{border-color:var(--blue-200);color:var(--blue)}
-.team-nav button:disabled{opacity:.4;cursor:default;box-shadow:none}
-.team-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.team-nav .prev svg{transform:scaleX(-1)}
-.team-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:6px 24px 14px;margin:0 -24px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
-.team-track::-webkit-scrollbar{display:none}
-.team-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.tm{flex:0 0 clamp(236px,24vw,276px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
-.tm:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--blue-200)}
-.tm-photo{aspect-ratio:1/1;position:relative;background:linear-gradient(160deg,var(--blue-50),var(--blue-100))}
-.tm:nth-child(3n+2) .tm-photo{background:linear-gradient(160deg,#FFFBEF,var(--yellow-50))}
-.tm:nth-child(3n) .tm-photo{background:linear-gradient(160deg,#F2FBF5,var(--green-bg))}
-.tm-photo img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.tm-ph{width:100%;height:100%;display:grid;place-items:end center;color:var(--blue-200)}
-.tm:nth-child(3n+2) .tm-ph{color:#F3D58A}
-.tm:nth-child(3n) .tm-ph{color:#A9DDBD}
-.tm-ph svg{width:62%;height:auto;fill:currentColor}
-.tm-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 20px}
-.tm-body h3{font-size:17px;font-weight:800;line-height:1.25}
-.tm-role{display:block;margin-top:6px;font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
-.tm-in{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);color:var(--navy);display:grid;place-items:center;flex:none;transition:border-color .15s,color .15s,background .15s}
+.team-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.team-layout .sec-head{display:block;margin-bottom:0}
+.team-cards{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.team-cards::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(circle at 30% 40%,rgba(30,79,240,.22),transparent 62%),radial-gradient(circle at 75% 65%,rgba(255,200,61,.28),transparent 60%);filter:blur(30px);z-index:0;animation:teamGlow 9s ease-in-out infinite alternate}
+@keyframes teamGlow{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,3%) scale(1.08)}}
+.tm{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.tm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--yellow));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tm:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--blue-200)}
+.tm:hover::after{transform:scaleX(1)}
+.tm-photo{aspect-ratio:1/1;overflow:hidden;background:#fff}
+.tm-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .tm[data-reveal] .tm-photo img{transform:scale(1.14)}
+.js .tm[data-reveal].is-visible .tm-photo img{transform:scale(1);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .15s}
+.js .tm[data-reveal].is-visible:hover .tm-photo img,.tm:hover .tm-photo img{transform:scale(1.06);transition-duration:.7s;transition-delay:0s}
+.tm-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 22px}
+.tm-body h3{font-size:18px;font-weight:800;line-height:1.25}
+.tm-role{display:block;margin-top:6px;font:500 11.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.tm-in{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);color:var(--navy);display:grid;place-items:center;flex:none;transition:border-color .2s,color .2s,background .2s,transform .25s}
 .tm-in svg{width:18px;height:18px;fill:currentColor}
-.tm-in:hover{border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
-.team-hint{margin-top:18px;text-align:center;font:400 12.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
-@media (max-width:760px){.team-track{margin:0 -16px;padding:6px 16px 14px;scroll-padding-left:16px}.team-nav{display:none}}
+.tm:hover .tm-in{transform:rotate(-8deg) scale(1.06)}
+.tm-in:hover,.tm-in:focus-visible{border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
+@media (max-width:980px){.team-layout{grid-template-columns:1fr;gap:36px}.team-cards{max-width:640px}}
+@media (max-width:520px){.team-cards{grid-template-columns:1fr;max-width:340px}}
+.js .tm[data-reveal].is-visible{transition:opacity .6s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.js .tm[data-reveal].is-visible:hover{transform:translateY(-8px);transition-delay:0s}
 
 /* cta */
 .cta{padding:0 0 104px}
@@ -1423,48 +1421,24 @@ td.us .cell{color:var(--navy);font-weight:600}
 </section>
 
 <!-- TEAM
-     Placeholder names and photos. To add a real person: replace the name, role and LinkedIn URL,
-     and swap <div class="tm-ph">...</div> for <img src="team/firstname.jpg" alt="Full name, Role" width="600" height="600" loading="lazy">. -->
+     To add a person: copy one <li class="tm"> block, then change the photo (600x600 JPG), name, role and LinkedIn URL. -->
 <section class="sec sec-alt" id="team" aria-labelledby="team-title">
-  <div class="wrap">
+  <div class="wrap team-layout">
     <div class="sec-head" data-reveal>
-      <div>
-        <span class="eyebrow">Our team</span>
-        <h2 id="team-title">Meet the team that builds your links</h2>
-        <p class="lead">Strategists, outreach specialists and writers. The same people plan your campaign, pitch the publishers and send you the live links.</p>
-      </div>
-      <div class="team-nav aside">
-        <button class="prev" type="button" aria-label="Previous team members" aria-controls="team-track"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <button class="next" type="button" aria-label="Next team members" aria-controls="team-track"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </div>
+      <span class="eyebrow">Our team</span>
+      <h2 id="team-title">Meet the team that builds your links</h2>
+      <p class="lead">The same people plan your campaign, pitch the publishers and send you the live links. You talk to them directly, not to an account manager.</p>
     </div>
-    <ul class="team-track" id="team-track" tabindex="0" aria-label="Team members. Scroll sideways to see everyone." data-reveal data-delay="1">
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Founder &amp; CEO</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+    <ul class="team-cards">
+      <li class="tm" data-reveal data-delay="1">
+        <div class="tm-photo"><img src="team-muhammad-muneeb.jpg" alt="Muhammad Muneeb, Chief Executive Officer" width="600" height="600" loading="lazy" decoding="async"></div>
+        <div class="tm-body"><div><h3>Muhammad Muneeb</h3><span class="tm-role">Chief Executive Officer</span></div><a class="tm-in" href="https://www.linkedin.com/in/muhammad-muneeb-576451402/" target="_blank" rel="noopener" aria-label="Muhammad Muneeb on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
       </li>
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Head of Outreach</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
-      </li>
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">SEO Specialist</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
-      </li>
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Link Building Specialist</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
-      </li>
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Content Writer</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
-      </li>
-      <li class="tm">
-        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
-        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">SEO Intern</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      <li class="tm" data-reveal data-delay="2">
+        <div class="tm-photo"><img src="team-rehan-anwar.jpg" alt="Rehan Anwar, Co Link Building &amp; Outreach Specialist" width="600" height="600" loading="lazy" decoding="async"></div>
+        <div class="tm-body"><div><h3>Rehan Anwar</h3><span class="tm-role">Co Link Building &amp; Outreach Specialist</span></div><a class="tm-in" href="https://www.linkedin.com/in/rehan-anwar-9b2b373b2/" target="_blank" rel="noopener" aria-label="Rehan Anwar on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
       </li>
     </ul>
-    <p class="team-hint" aria-hidden="true">&larr; Drag or swipe to see the whole team &rarr;</p>
   </div>
 </section>
 
@@ -1766,37 +1740,6 @@ td.us .cell{color:var(--navy);font-weight:600}
   details.forEach(function(d){
     d.addEventListener('toggle', function(){ if(d.open){ details.forEach(function(o){ if(o !== d) o.open = false; }); } });
   });
-
-  // team slider: arrow buttons + mouse drag (touch uses native swipe)
-  var track = doc.getElementById('team-track');
-  if(track){
-    var prev = doc.querySelector('.team-nav .prev'), next = doc.querySelector('.team-nav .next');
-    var step = function(){ var c = track.querySelector('.tm'); return c ? c.getBoundingClientRect().width + 20 : 280; };
-    var sync = function(){
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    };
-    prev.addEventListener('click', function(){ track.scrollBy({left:-step(), behavior:'smooth'}); });
-    next.addEventListener('click', function(){ track.scrollBy({left:step(), behavior:'smooth'}); });
-    track.addEventListener('scroll', sync, {passive:true});
-    window.addEventListener('resize', sync);
-    sync();
-    var down = false, startX = 0, startLeft = 0, moved = false;
-    track.addEventListener('pointerdown', function(e){
-      if(e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
-    });
-    track.addEventListener('pointermove', function(e){
-      if(!down) return;
-      var dx = e.clientX - startX;
-      if(!moved && Math.abs(dx) > 4){ moved = true; track.classList.add('dragging'); track.setPointerCapture(e.pointerId); }
-      if(moved) track.scrollLeft = startLeft - dx;
-    });
-    var end = function(){ if(!down) return; down = false; track.classList.remove('dragging'); };
-    track.addEventListener('pointerup', end);
-    track.addEventListener('pointercancel', end);
-    track.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  }
 
   // reveal on scroll
   var els = doc.querySelectorAll('[data-reveal]');
