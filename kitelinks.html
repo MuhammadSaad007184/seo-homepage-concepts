@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kitelinks | SaaS Link Building Agency: Editorial Backlinks, Digital PR and SEO</title>
-<meta name="description" content="Kitelinks builds editorial backlinks for SaaS companies. You set the DR, traffic and country, approve every site, and track each live link in a shared sheet. Lost links replaced. Packages from 10 links a month.">
+<title>LinkZone | SaaS Link Building Agency: Editorial Backlinks, Digital PR and SEO</title>
+<meta name="description" content="LinkZone builds editorial backlinks for SaaS companies. You set the DR, traffic and country, approve every site, and track each live link in a shared sheet. Lost links replaced. Packages from 10 links a month.">
 <meta name="theme-color" content="#1E4FF0">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +15,10 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Kitelinks",
+  "name": "LinkZone",
   "description": "Link building agency for SaaS companies: editorial backlinks, links to high-intent pages, digital PR, linkable assets, technical SEO and AI search visibility.",
-  "url": "https://www.kitelinks.com/",
-  "email": "hello@kitelinks.com",
+  "url": "https://www.linkzoneapp.com/",
+  "email": "muneeb@linkzoneapp.com",
   "priceRange": "From $2,500 per month",
   "areaServed": "Worldwide",
   "knowsLanguage": ["en"],
@@ -108,9 +108,10 @@ section{scroll-margin-top:84px}
 .header.is-scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(14,21,48,.05)}
 .header .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--navy);text-decoration:none!important}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;position:relative}
-.logo-mark::after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid #fff}
-.logo-mark svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.logo-mark{width:34px;height:34px;border-radius:24%;background:var(--blue);display:grid;place-items:center;position:relative;flex:none}
+.logo-mark svg{width:100%;height:100%}
+.logo-z{color:var(--blue)}
+.footer .logo-z{color:#8FA8FF}
 .nav{display:flex;align-items:center;gap:4px;margin-left:12px}
 .nav a{color:var(--ink-2);font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
 .nav a:hover{background:var(--blue-50);color:var(--navy);text-decoration:none}
@@ -329,7 +330,7 @@ tbody tr:last-child td.us{border-bottom:2px solid var(--blue)}
 .us-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .us-head .logo{font-size:18px}
 .us-head .logo-mark{width:28px;height:28px;border-radius:8px}
-.us-head .logo-mark svg{width:15px;height:15px}
+.us-head .logo-mark svg{width:100%;height:100%}
 .cell{display:flex;align-items:flex-start;gap:10px;color:var(--ink-2)}
 td.us .cell{color:var(--navy);font-weight:600}
 .mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
@@ -418,6 +419,35 @@ td.us .cell{color:var(--navy);font-weight:600}
 .faq .ans{padding:0 22px 22px;color:var(--ink-2);font-size:15.5px}
 .faq details[open] .ans{animation:fadeUp .3s ease both}
 
+/* team */
+.team-nav{display:flex;gap:10px}
+.team-nav button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s,color .15s,background .15s}
+.team-nav button:hover{border-color:var(--blue-200);color:var(--blue)}
+.team-nav button:disabled{opacity:.4;cursor:default;box-shadow:none}
+.team-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.team-nav .prev svg{transform:scaleX(-1)}
+.team-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:6px 24px 14px;margin:0 -24px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.team-track::-webkit-scrollbar{display:none}
+.team-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.tm{flex:0 0 clamp(236px,24vw,276px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tm:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--blue-200)}
+.tm-photo{aspect-ratio:1/1;position:relative;background:linear-gradient(160deg,var(--blue-50),var(--blue-100))}
+.tm:nth-child(3n+2) .tm-photo{background:linear-gradient(160deg,#FFFBEF,var(--yellow-50))}
+.tm:nth-child(3n) .tm-photo{background:linear-gradient(160deg,#F2FBF5,var(--green-bg))}
+.tm-photo img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.tm-ph{width:100%;height:100%;display:grid;place-items:end center;color:var(--blue-200)}
+.tm:nth-child(3n+2) .tm-ph{color:#F3D58A}
+.tm:nth-child(3n) .tm-ph{color:#A9DDBD}
+.tm-ph svg{width:62%;height:auto;fill:currentColor}
+.tm-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 20px}
+.tm-body h3{font-size:17px;font-weight:800;line-height:1.25}
+.tm-role{display:block;margin-top:6px;font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.tm-in{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);color:var(--navy);display:grid;place-items:center;flex:none;transition:border-color .15s,color .15s,background .15s}
+.tm-in svg{width:18px;height:18px;fill:currentColor}
+.tm-in:hover{border-color:var(--blue);background:var(--blue);color:#fff;text-decoration:none}
+.team-hint{margin-top:18px;text-align:center;font:400 12.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+@media (max-width:760px){.team-track{margin:0 -16px;padding:6px 16px 14px;scroll-padding-left:16px}.team-nav{display:none}}
+
 /* cta */
 .cta{padding:0 0 104px}
 .cta-band{position:relative;overflow:hidden;background:var(--blue);border-radius:32px;padding:64px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
@@ -438,7 +468,6 @@ td.us .cell{color:var(--navy);font-weight:600}
 .footer{background:var(--navy);color:#C9D0EA;padding:72px 0 32px;font-size:14.5px}
 .footer-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
 .footer .logo{color:#fff}
-.footer .logo-mark::after{border-color:var(--navy)}
 .footer-about p{margin-top:16px;max-width:300px;line-height:1.6}
 .footer-about address{font-style:normal;margin-top:16px;line-height:1.8}
 .footer-about address a{color:#fff}
@@ -604,6 +633,8 @@ td.us .cell{color:var(--navy);font-weight:600}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <clipPath id="lz-top" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="100" height="50"/></clipPath><clipPath id="lz-bot" clipPathUnits="userSpaceOnUse"><rect x="0" y="50" width="100" height="50"/></clipPath><mask id="lz-mR" maskUnits="userSpaceOnUse" x="-60" y="-60" width="220" height="220"><rect x="-60" y="-60" width="220" height="220" fill="#fff"/><path d="M32 28H40A22 22 0 0 1 40 72H32A22 22 0 0 1 32 28Z" fill="none" stroke="#000" stroke-width="15" clip-path="url(#lz-top)"/></mask><mask id="lz-mL" maskUnits="userSpaceOnUse" x="-60" y="-60" width="220" height="220"><rect x="-60" y="-60" width="220" height="220" fill="#fff"/><path d="M39 41H77A9 9 0 0 1 77 59H39A9 9 0 0 1 39 41Z" fill="none" stroke="#000" stroke-width="15" clip-path="url(#lz-bot)"/></mask>
+    <symbol id="i-logo" viewBox="0 0 100 100"><g transform="translate(53 47) rotate(-38) scale(.84) translate(-48 -50)" fill="none" stroke="#fff" stroke-width="8"><path d="M32 28H40A22 22 0 0 1 40 72H32A22 22 0 0 1 32 28Z" mask="url(#lz-mL)"/><path d="M39 41H77A9 9 0 0 1 77 59H39A9 9 0 0 1 39 41Z" mask="url(#lz-mR)"/></g></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
@@ -626,20 +657,23 @@ td.us .cell{color:var(--navy);font-weight:600}
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.6 19z"/><path d="M9 10.5c.5 1.8 2 3.3 4 4l1.2-1.2 1.8.8"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 100 100"><circle cx="50" cy="36" r="19"/><path d="M12 100c0-24 17-38 38-38s38 14 38 38z"/></symbol>
   </defs>
 </svg>
 
 <header class="header" id="top">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Kitelinks home">
-      <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l6.5 7.5L12 20 5.5 10z"/><path d="M5.5 10h13M12 2.5V20"/></svg></span>
-      Kitelinks
+    <a href="#top" class="logo" aria-label="LinkZone home">
+      <span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <span>Link<span class="logo-z">Zone</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
       <a href="#results">Results</a>
       <a href="#niches">Niches</a>
+      <a href="#team">Team</a>
       <a href="#blog">Blog</a>
     </nav>
     <div class="header-right">
@@ -1116,11 +1150,11 @@ td.us .cell{color:var(--navy);font-weight:600}
     <h3 class="compare-title" data-reveal>How we compare with other options</h3>
     <div class="table-wrap" data-reveal tabindex="0" role="region" aria-label="Comparison table, scroll sideways on small screens">
       <table>
-        <caption class="sr-only">Kitelinks compared with a link marketplace and a big SEO agency</caption>
+        <caption class="sr-only">LinkZone compared with a link marketplace and a big SEO agency</caption>
         <thead>
           <tr>
             <th scope="col"><span class="sr-only">Feature</span></th>
-            <th scope="col" class="us"><div class="us-head"><span class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l6.5 7.5L12 20 5.5 10z"/><path d="M5.5 10h13M12 2.5V20"/></svg></span>Kitelinks</span><span class="badge badge-yellow">Best value</span></div></th>
+            <th scope="col" class="us"><div class="us-head"><span class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Link<span class="logo-z">Zone</span></span></span><span class="badge badge-yellow">Best value</span></div></th>
             <th scope="col">Link marketplace</th>
             <th scope="col">Big SEO agency</th>
           </tr>
@@ -1388,8 +1422,54 @@ td.us .cell{color:var(--navy);font-weight:600}
   </div>
 </section>
 
+<!-- TEAM
+     Placeholder names and photos. To add a real person: replace the name, role and LinkedIn URL,
+     and swap <div class="tm-ph">...</div> for <img src="team/firstname.jpg" alt="Full name, Role" width="600" height="600" loading="lazy">. -->
+<section class="sec sec-alt" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="eyebrow">Our team</span>
+        <h2 id="team-title">Meet the team that builds your links</h2>
+        <p class="lead">Strategists, outreach specialists and writers. The same people plan your campaign, pitch the publishers and send you the live links.</p>
+      </div>
+      <div class="team-nav aside">
+        <button class="prev" type="button" aria-label="Previous team members" aria-controls="team-track"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="next" type="button" aria-label="Next team members" aria-controls="team-track"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <ul class="team-track" id="team-track" tabindex="0" aria-label="Team members. Scroll sideways to see everyone." data-reveal data-delay="1">
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Founder &amp; CEO</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Head of Outreach</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">SEO Specialist</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Link Building Specialist</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">Content Writer</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+      <li class="tm">
+        <div class="tm-photo"><div class="tm-ph" role="img" aria-label="Photo coming soon"><svg aria-hidden="true"><use href="#i-person"/></svg></div></div>
+        <div class="tm-body"><div><h3>Full Name</h3><span class="tm-role">SEO Intern</span></div><a class="tm-in" href="#" aria-label="LinkedIn profile (coming soon)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+      </li>
+    </ul>
+    <p class="team-hint" aria-hidden="true">&larr; Drag or swipe to see the whole team &rarr;</p>
+  </div>
+</section>
+
 <!-- BLOG -->
-<section class="sec sec-alt" id="blog" aria-labelledby="blog-title">
+<section class="sec" id="blog" aria-labelledby="blog-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <div>
@@ -1441,7 +1521,7 @@ td.us .cell{color:var(--navy);font-weight:600}
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq" aria-labelledby="faq-title">
+<section class="sec sec-alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="faq-side" data-reveal>
       <span class="eyebrow">FAQ</span>
@@ -1496,8 +1576,8 @@ td.us .cell{color:var(--navy);font-weight:600}
         <a href="#free-plan" class="btn btn-yellow" data-focus-quote>Get my free link plan <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="cta-contacts">
-        <a href="mailto:hello@kitelinks.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>hello@kitelinks.com</b></span></a>
-        <a href="#top"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span><span><small>Telegram</small><b>@kitelinks</b></span></a>
+        <a href="mailto:muneeb@linkzoneapp.com"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>muneeb@linkzoneapp.com</b></span></a>
+        <a href="#top"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span><span><small>Telegram</small><b>@linkzoneapp</b></span></a>
         <a href="#top"><span class="ci"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><span><small>WhatsApp</small><b>+00 000 000 0000</b></span></a>
       </div>
     </div>
@@ -1510,9 +1590,9 @@ td.us .cell{color:var(--navy);font-weight:600}
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-about">
-        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l6.5 7.5L12 20 5.5 10z"/><path d="M5.5 10h13M12 2.5V20"/></svg></span>Kitelinks</a>
+        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Link<span class="logo-z">Zone</span></span></a>
         <p>Editorial backlinks and SEO for SaaS companies. Every site approved by you, every link tracked, lost links replaced.</p>
-        <address>Office address placeholder<br><a href="mailto:hello@kitelinks.com">hello@kitelinks.com</a><br><a href="#top">+00 000 000 0000</a></address>
+        <address>Office address placeholder<br><a href="mailto:muneeb@linkzoneapp.com">muneeb@linkzoneapp.com</a><br><a href="#top">+00 000 000 0000</a></address>
       </div>
       <div>
         <h3>Link building</h3>
@@ -1556,7 +1636,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Kitelinks. All rights reserved.</span>
+      <span>© 2026 LinkZone. All rights reserved.</span>
       <nav aria-label="Legal"><a href="#top">Privacy</a><a href="#top">Terms</a></nav>
     </div>
   </div>
@@ -1686,6 +1766,37 @@ td.us .cell{color:var(--navy);font-weight:600}
   details.forEach(function(d){
     d.addEventListener('toggle', function(){ if(d.open){ details.forEach(function(o){ if(o !== d) o.open = false; }); } });
   });
+
+  // team slider: arrow buttons + mouse drag (touch uses native swipe)
+  var track = doc.getElementById('team-track');
+  if(track){
+    var prev = doc.querySelector('.team-nav .prev'), next = doc.querySelector('.team-nav .next');
+    var step = function(){ var c = track.querySelector('.tm'); return c ? c.getBoundingClientRect().width + 20 : 280; };
+    var sync = function(){
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener('click', function(){ track.scrollBy({left:-step(), behavior:'smooth'}); });
+    next.addEventListener('click', function(){ track.scrollBy({left:step(), behavior:'smooth'}); });
+    track.addEventListener('scroll', sync, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', function(e){
+      if(e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', function(e){
+      if(!down) return;
+      var dx = e.clientX - startX;
+      if(!moved && Math.abs(dx) > 4){ moved = true; track.classList.add('dragging'); track.setPointerCapture(e.pointerId); }
+      if(moved) track.scrollLeft = startLeft - dx;
+    });
+    var end = function(){ if(!down) return; down = false; track.classList.remove('dragging'); };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
 
   // reveal on scroll
   var els = doc.querySelectorAll('[data-reveal]');
