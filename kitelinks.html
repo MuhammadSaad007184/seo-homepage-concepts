@@ -671,6 +671,36 @@ td.us .cell{color:var(--navy);font-weight:600}
 .types{margin-top:56px}
 .types .sub-lead{color:var(--ink-2);margin:-8px 0 18px;max-width:640px}
 @media (max-width:980px){.single{grid-template-columns:1fr;max-width:620px}}
+/* REVIEW-START */
+/* section backgrounds */
+#blog{background:#fff url(bg-network.svg) center/cover no-repeat}
+#niches{background:var(--blue-50) url(bg-niches.svg) center/cover no-repeat}
+#results{background:var(--blue-50) url(bg-results.svg) center/cover no-repeat}
+/* FAQ */
+.faq{counter-reset:faq}
+.faq details{counter-increment:faq;position:relative;overflow:hidden;transition:border-color .25s,box-shadow .3s,transform .25s}
+.faq details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),#6A8DFF);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq details:hover{border-color:var(--blue-200)}
+.faq details[open]{border-color:var(--blue-200);box-shadow:0 2px 4px rgba(14,21,48,.04),0 18px 40px -12px rgba(30,79,240,.22)}
+.faq details[open]::before{transform:scaleY(1)}
+.faq summary{justify-content:flex-start;gap:16px;padding:18px 20px}
+.faq summary::before{content:counter(faq,decimal-leading-zero);flex:none;width:36px;height:36px;border-radius:11px;background:var(--blue-50);color:var(--blue);font:500 13px/1 var(--mono);display:grid;place-items:center;transition:background .3s,color .3s}
+.faq details[open] summary::before{background:var(--blue);color:#fff}
+.faq summary:hover{color:var(--blue)}
+.faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.faq summary .pm{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--blue-200);transition:background .3s,border-color .3s,color .3s}
+.faq details[open] summary .pm{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.faq summary .pm .ico{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary .pm .ico{transform:rotate(135deg)}
+.faq .ans{padding:0;overflow:hidden}
+.faq details[open] .ans{animation:none}
+.faq .ans-in{padding:0 24px 22px 72px;color:var(--ink-2);font-size:15.5px;line-height:1.65}
+.faq-side .contact-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#fff 0%,var(--blue-50) 100%)}
+.faq-side .contact-card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.35),transparent 70%);pointer-events:none}
+.cc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cc-actions .btn{margin-top:0}
+@media (max-width:560px){.faq .ans-in{padding:0 18px 20px 18px}.faq summary{padding:16px}}
+/* REVIEW-END */
 /* LZC-START */
 /* ===== LinkZone FAQ chat bot ===== */
 .lzc{position:fixed;right:20px;bottom:20px;z-index:60;font-family:var(--font);color:var(--navy)}
@@ -1662,37 +1692,37 @@ td.us .cell{color:var(--navy);font-weight:600}
       <div class="contact-card">
         <b>Still deciding?</b>
         <p>Talk to our head of outreach. Bring your site and two competitors, and we will show you the links they have that you don't.</p>
-        <a href="#free-plan" class="btn btn-primary btn-sm" data-focus-quote>Book a free call</a>
+        <div class="cc-actions"><a href="#free-plan" class="btn btn-primary btn-sm" data-focus-quote>Book a free call</a><button type="button" class="btn btn-ghost btn-sm" data-open-chat>Ask our assistant</button></div>
       </div>
     </div>
     <div class="faq" data-reveal data-delay="1">
       <details open>
         <summary>How much does SaaS link building cost?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">Packages start at $2,500 a month for 10 editorial links on DR 40+ sites. Growth is 20 links on DR 50+ sites for $4,500, and Scale is 30 links on DR 60+ sites for $6,000. A one-off backlink gap audit is $900.</div>
+        <div class="ans"><div class="ans-in">Packages start at $2,500 a month for 10 editorial links on DR 40+ sites. Growth is 20 links on DR 50+ sites for $4,500, and Scale is 30 links on DR 60+ sites for $6,000. A one-off backlink gap audit is $900.</div></div>
       </details>
       <details>
         <summary>Do I see the sites before you build links?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">Yes. You set the minimum DR, organic traffic and country. We shortlist sites from our publisher database and you approve or reject each one before outreach starts.</div>
+        <div class="ans"><div class="ans-in">Yes. You set the minimum DR, organic traffic and country. We shortlist sites from our publisher database and you approve or reject each one before outreach starts.</div></div>
       </details>
       <details>
         <summary>What happens if a link gets removed?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">We check every link each month. If one disappears within 12 months, we replace it with a link of the same DR or higher, or refund that link.</div>
+        <div class="ans"><div class="ans-in">We check every link each month. If one disappears within 12 months, we replace it with a link of the same DR or higher, or refund that link.</div></div>
       </details>
       <details>
         <summary>Do you use PBNs or link farms?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">No. Every site we use has real organic traffic, publishes for real readers and gets checked by a person on our team. One link per domain per package.</div>
+        <div class="ans"><div class="ans-in">No. Every site we use has real organic traffic, publishes for real readers and gets checked by a person on our team. One link per domain per package.</div></div>
       </details>
       <details>
         <summary>How fast do backlinks affect rankings?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">The first links usually go live within 14 days. Google tends to reflect them in 6 to 12 weeks. Competitive SaaS terms take 4 to 6 months of steady link building.</div>
+        <div class="ans"><div class="ans-in">The first links usually go live within 14 days. Google tends to reflect them in 6 to 12 weeks. Competitive SaaS terms take 4 to 6 months of steady link building.</div></div>
       </details>
       <details>
         <summary>Do you do SEO beyond links?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">Yes. We run technical SEO, keyword research, content strategy and digital PR, so the pages your links point to can convert and rank.</div>
+        <div class="ans"><div class="ans-in">Yes. We run technical SEO, keyword research, content strategy and digital PR, so the pages your links point to can convert and rank.</div></div>
       </details>
       <details>
         <summary>Can you guarantee first-page rankings?<span class="pm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <div class="ans">No, and be careful with anyone who does. Google decides rankings. We guarantee what we control: the DR and traffic of every site, one link per domain, and a replacement if a link drops.</div>
+        <div class="ans"><div class="ans-in">No, and be careful with anyone who does. Google decides rankings. We guarantee what we control: the DR and traffic of every site, one link per domain, and a replacement if a link drops.</div></div>
       </details>
     </div>
   </div>
@@ -2190,5 +2220,43 @@ td.us .cell{color:var(--navy);font-weight:600}
 })();
 </script>
 <!-- LZC-END -->
+<!-- REVIEW-START -->
+<script>
+(function(){
+  // FAQ: smooth open and close, one answer open at a time
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.faq details'));
+  function ans(d){ return d.querySelector('.ans'); }
+  function close(d){
+    if(!d.open || d._busy) return;
+    if(reduce){ d.open = false; return; }
+    d._busy = true; d.classList.add('is-closing');
+    var a = ans(d), h = a.offsetHeight;
+    var an = a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}], {duration:280, easing:'cubic-bezier(.4,0,.2,1)'});
+    an.onfinish = function(){ d.open = false; d._busy = false; d.classList.remove('is-closing'); };
+  }
+  function open(d){
+    items.forEach(function(o){ if(o !== d) close(o); });
+    d.open = true;
+    if(reduce) return;
+    var a = ans(d), h = a.scrollHeight;
+    d._busy = true;
+    var an = a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}], {duration:360, easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish = function(){ d._busy = false; };
+  }
+  items.forEach(function(d){
+    d.querySelector('summary').addEventListener('click', function(e){
+      e.preventDefault();
+      if(d._busy) return;
+      d.open ? close(d) : open(d);
+    });
+  });
+  // "Ask our assistant" opens the chat bot
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){
+    b.addEventListener('click', function(){ var l = document.getElementById('lzc-launch'); if(l && l.getAttribute('aria-expanded') !== 'true') l.click(); });
+  });
+})();
+</script>
+<!-- REVIEW-END -->
 </body>
 </html>
