@@ -252,8 +252,15 @@ html:not(.js) .qdone{display:none}
 .svc[hidden]{display:none}
 .svc.pop{animation:fadeUp .3s ease both}
 .svc-top{display:flex;gap:16px;align-items:flex-start}
-.svc-icon{width:56px;height:56px;border-radius:16px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue);flex:none;border:1px solid var(--blue-100)}
-.svc-icon .ico{width:26px;height:26px}
+.svc-icon{position:relative;width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#4C7BFF 0%,#1E4FF0 55%,#1638C4 100%);display:grid;place-items:center;color:#fff;flex:none;border:0;overflow:hidden;box-shadow:0 12px 24px -10px rgba(30,79,240,.6),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.svc-icon::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.38),transparent 58%);pointer-events:none}
+.svc-icon .ico{position:relative;z-index:1;width:30px;height:30px;stroke-width:1.8;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+symbol[id^="s-"] .acc{fill:var(--yellow);stroke:none}
+symbol[id^="s-"] .acc-s{stroke:var(--yellow);stroke-width:2}
+symbol[id^="s-"] .acc-hl{stroke:var(--yellow);stroke-width:3.2;stroke-linecap:round}
+symbol[id^="s-"] .ink{stroke:var(--navy);stroke-width:1.9}
+.svc:hover .svc-icon{transform:translateY(-2px) rotate(-3deg);box-shadow:0 16px 28px -10px rgba(30,79,240,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.svc:hover .svc-icon .ico{transform:scale(1.08)}
 .svc-title{flex:1;min-width:0}
 .svc-title h3{font-size:19px;font-weight:800}
 .svc-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:var(--muted)}
@@ -668,14 +675,23 @@ td.us .cell{color:var(--navy);font-weight:600}
 /* LZC-START */
 /* ===== LinkZone FAQ chat bot ===== */
 .lzc{position:fixed;right:20px;bottom:20px;z-index:60;font-family:var(--font);color:var(--navy)}
-.lzc-launch{position:relative;width:60px;height:60px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 28px rgba(30,79,240,.38),0 2px 6px rgba(14,21,48,.12);transition:transform .18s,background .18s}
-.lzc-launch:hover{background:var(--blue-600);transform:translateY(-2px)}
-.lzc-launch:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.lzc-launch svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,opacity .2s}
-.lzc-launch .lzc-ic-x{position:absolute;opacity:0;transform:rotate(-90deg)}
+.lzc-launch{position:relative;width:64px;height:64px;border-radius:22px;border:0;background:linear-gradient(145deg,#4C7BFF 0%,#1E4FF0 52%,#1434B8 100%);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -6px rgba(30,79,240,.55),0 3px 8px rgba(14,21,48,.14),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .2s,box-shadow .2s,border-radius .25s}
+.lzc-launch::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(30,79,240,.45);animation:lzcPulse 2.8s ease-out infinite;pointer-events:none}
+.lzc-launch:hover{transform:translateY(-3px);box-shadow:0 18px 36px -6px rgba(30,79,240,.62),0 3px 8px rgba(14,21,48,.14),inset 0 1px 0 rgba(255,255,255,.28)}
+.lzc-launch:focus{outline:none}
+.lzc-launch:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue-200),0 14px 30px -6px rgba(30,79,240,.55)}
+.lzc.is-open .lzc-launch{border-radius:50%}
+.lzc.is-open .lzc-launch::before{animation:none;opacity:0}
+.lzc-launch svg{width:32px;height:32px;transition:transform .25s,opacity .2s}
+.lzc-launch .lzc-ic-chat .b1{fill:#fff}
+.lzc-launch .lzc-ic-chat .b2{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lzc-launch .lzc-ic-chat .d{fill:var(--blue)}
+.lzc-launch:hover .lzc-ic-chat{transform:scale(1.06) rotate(-4deg)}
+.lzc-launch .lzc-ic-x{position:absolute;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;opacity:0;transform:rotate(-90deg)}
 .lzc.is-open .lzc-launch .lzc-ic-chat{opacity:0;transform:rotate(90deg)}
 .lzc.is-open .lzc-launch .lzc-ic-x{opacity:1;transform:none}
-.lzc-launch::after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--bar-green);border:2.5px solid #fff}
+.lzc-launch::after{content:"";position:absolute;right:-3px;top:-3px;width:15px;height:15px;border-radius:50%;background:var(--bar-green);border:3px solid #fff}
+@keyframes lzcPulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
 .lzc.is-open .lzc-launch::after{display:none}
 
 /* greeting bubble */
@@ -785,6 +801,16 @@ td.us .cell{color:var(--navy);font-weight:600}
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></symbol>
+    <!-- SVC-ICONS -->
+    <symbol id="s-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.2-1.2"/><path class="acc" d="M5.5 2.8l.75 2 2 .75-2 .75-.75 2-.75-2-2-.75 2-.75z"/></symbol>
+    <symbol id="s-sell" viewBox="0 0 24 24"><rect x="3.5" y="3" width="12" height="16" rx="2.5"/><path d="M7 7.5h5M7 11h3"/><circle class="acc" cx="17" cy="16.5" r="5"/><path class="ink" d="M17 18.8v-4.6M15 16.2l2-2 2 2"/></symbol>
+    <symbol id="s-audit" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m20.5 20.5-4.9-4.9"/><path class="acc-s" d="M7.8 13v-2M10.5 13V8M13.2 13V9.5"/></symbol>
+    <symbol id="s-pr" viewBox="0 0 24 24"><path d="M3.5 10v4a1 1 0 0 0 1 1h2.2l6.3 4V5L6.7 9H4.5a1 1 0 0 0-1 1z"/><path d="M7 15l1.1 4.5"/><path class="acc-s" d="M16.3 9.3a3.8 3.8 0 0 1 0 5.4M18.9 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+    <symbol id="s-magnet" viewBox="0 0 24 24"><path d="M5.5 4.5v7.5a6.5 6.5 0 0 0 13 0V4.5h-4.3V12a2.2 2.2 0 0 1-4.4 0V4.5z"/><path class="acc" d="M5.5 4.5h4.3v3.2H5.5zM14.2 4.5h4.3v3.2h-4.3z"/></symbol>
+    <symbol id="s-content" viewBox="0 0 24 24"><path d="M6 2.8h8.2L19 7.6v13.6H6z"/><path d="M14 2.8v4.9h5"/><path class="acc-hl" d="M8.6 13.4h7.8"/><path d="M8.8 10h4M8.8 17.2h5"/></symbol>
+    <symbol id="s-tech" viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="16" rx="2.8"/><path d="M2.8 8.6h18.4"/><path d="m9.6 12-2.6 2.6 2.6 2.6M14.4 12l2.6 2.6-2.6 2.6"/><circle class="acc" cx="6" cy="6.3" r="1"/><circle class="acc" cx="8.9" cy="6.3" r="1"/></symbol>
+    <symbol id="s-ai" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.3-4.4A8.5 8.5 0 1 1 20.5 12z"/><path class="acc" d="M12 7.2l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5L7.2 12l3.5-1.3z"/></symbol>
+    <!-- /SVC-ICONS -->
     <symbol id="i-person" viewBox="0 0 100 100"><circle cx="50" cy="36" r="19"/><path d="M12 100c0-24 17-38 38-38s38 14 38 38z"/></symbol>
   </defs>
 </svg>
@@ -975,7 +1001,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 1 -->
       <article class="svc" data-cat="links" data-reveal>
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-link"/></svg></div>
           <div class="svc-title">
             <h3>SaaS editorial backlinks</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>5.0</b> from 64 projects</div>
@@ -996,7 +1022,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 2 -->
       <article class="svc" data-cat="links" data-reveal data-delay="1">
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-sell"/></svg></div>
           <div class="svc-title">
             <h3>Links to pages that sell</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.9</b> from 41 projects</div>
@@ -1017,7 +1043,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 3 -->
       <article class="svc" data-cat="links tech" data-reveal>
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-audit"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-audit"/></svg></div>
           <div class="svc-title">
             <h3>Backlink gap audit</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>5.0</b> from 52 projects</div>
@@ -1038,7 +1064,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 4 -->
       <article class="svc" data-cat="pr links" data-reveal data-delay="1">
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-pr"/></svg></div>
           <div class="svc-title">
             <h3>Digital PR and brand mentions</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.8</b> from 23 projects</div>
@@ -1059,7 +1085,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 5 -->
       <article class="svc" data-cat="pr" data-reveal>
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-magnet"/></svg></div>
           <div class="svc-title">
             <h3>Linkable assets</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.9</b> from 18 projects</div>
@@ -1080,7 +1106,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 6 -->
       <article class="svc" data-cat="pr" data-reveal data-delay="1">
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-lang"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-content"/></svg></div>
           <div class="svc-title">
             <h3>Keyword research and content strategy</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.9</b> from 37 projects</div>
@@ -1101,7 +1127,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 7 -->
       <article class="svc" data-cat="tech" data-reveal>
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-tech"/></svg></div>
           <div class="svc-title">
             <h3>Technical SEO for SaaS sites</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.9</b> from 29 projects</div>
@@ -1122,7 +1148,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <!-- 8 -->
       <article class="svc" data-cat="ai links" data-reveal data-delay="1">
         <div class="svc-top">
-          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg></div>
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#s-ai"/></svg></div>
           <div class="svc-title">
             <h3>AI search visibility</h3>
             <div class="svc-rate"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span><b>4.8</b> from 19 projects</div>
@@ -1776,7 +1802,7 @@ td.us .cell{color:var(--navy);font-weight:600}
   </div>
 
   <button type="button" class="lzc-launch" id="lzc-launch" aria-expanded="false" aria-controls="lzc-panel" aria-label="Open chat">
-    <svg class="lzc-ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg>
+    <svg class="lzc-ic-chat" viewBox="0 0 32 32" aria-hidden="true"><path class="b2" d="M27.5 12.6c1.6 1.3 2.5 3 2.5 4.9 0 1.6-.6 3-1.8 4.2.1 1.1.6 2.2 1.4 3-1.7 0-3.2-.6-4.4-1.5-.8.2-1.6.3-2.5.3-2.3 0-4.3-.7-5.8-1.9"/><path class="b1" d="M14 4C7.9 4 3 8 3 13c0 2.6 1.4 5 3.6 6.6-.2 1.5-.9 2.9-2 4 2.4-.1 4.5-1 6.1-2.4 1 .2 2.1.4 3.3.4 6.1 0 11-4 11-9S20.1 4 14 4z"/><circle class="d" cx="9.3" cy="13" r="1.5"/><circle class="d" cx="14" cy="13" r="1.5"/><circle class="d" cx="18.7" cy="13" r="1.5"/></svg>
     <svg class="lzc-ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
   </button>
 </div>
