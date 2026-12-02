@@ -2097,7 +2097,7 @@ td.us .cell{color:var(--navy);font-weight:600}
         var hit = k.length <= 3 ? q.indexOf(' ' + k + ' ') > -1 : q.indexOf(k) > -1;
         if(hit) s += k.indexOf(' ') > -1 ? 2 : 1;   // phrases count double
       });
-      if(id === 'single' && / ([1-9]|one|two|three|four|five|six|seven|eight|nine) (back)?links? /.test(q)) s += 2;   // "3 links", "five backlinks"
+      if(id === 'single' && / ([1-9]|one|two|three|four|five|six|seven|eight|nine) (back)?links? /.test(q)) s += 3;   // "3 links", "five backlinks"
       if(s > score){ score = s; best = id; }
     });
     return best;
