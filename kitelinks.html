@@ -252,15 +252,14 @@ html:not(.js) .qdone{display:none}
 .svc[hidden]{display:none}
 .svc.pop{animation:fadeUp .3s ease both}
 .svc-top{display:flex;gap:16px;align-items:flex-start}
-.svc-icon{position:relative;width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#4C7BFF 0%,#1E4FF0 55%,#1638C4 100%);display:grid;place-items:center;color:#fff;flex:none;border:0;overflow:hidden;box-shadow:0 12px 24px -10px rgba(30,79,240,.6),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.svc-icon::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.38),transparent 58%);pointer-events:none}
-.svc-icon .ico{position:relative;z-index:1;width:30px;height:30px;stroke-width:1.8;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-symbol[id^="s-"] .acc{fill:var(--yellow);stroke:none}
-symbol[id^="s-"] .acc-s{stroke:var(--yellow);stroke-width:2}
+.svc-icon{position:relative;width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,#fff 0%,var(--blue-50) 55%,var(--blue-100) 100%);display:grid;place-items:center;color:var(--blue);flex:none;border:1px solid var(--blue-100);box-shadow:0 1px 2px rgba(14,21,48,.04),inset 0 1px 0 #fff;transition:background .3s,color .3s,border-color .3s,box-shadow .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.svc-icon .ico{width:28px;height:28px;stroke-width:1.8;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+symbol[id^="s-"] .acc{fill:#F5A70B;stroke:none}
+symbol[id^="s-"] .acc-s{stroke:#F5A70B;stroke-width:2}
 symbol[id^="s-"] .acc-hl{stroke:var(--yellow);stroke-width:3.2;stroke-linecap:round}
 symbol[id^="s-"] .ink{stroke:var(--navy);stroke-width:1.9}
-.svc:hover .svc-icon{transform:translateY(-2px) rotate(-3deg);box-shadow:0 16px 28px -10px rgba(30,79,240,.7),inset 0 1px 0 rgba(255,255,255,.3)}
-.svc:hover .svc-icon .ico{transform:scale(1.08)}
+.svc:hover .svc-icon{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 22px -8px rgba(30,79,240,.55);transform:translateY(-2px)}
+.svc:hover .svc-icon .ico{transform:scale(1.06)}
 .svc-title{flex:1;min-width:0}
 .svc-title h3{font-size:19px;font-weight:800}
 .svc-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:var(--muted)}
