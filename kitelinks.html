@@ -706,6 +706,33 @@ td.us .cell{color:var(--navy);font-weight:600}
 .cc-actions .btn{margin-top:0}
 @media (max-width:560px){.faq .ans-in{padding:0 18px 20px 18px}.faq summary{padding:16px}}
 /* REVIEW-END */
+/* GLOBE-START */
+.lzg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center;margin:-24px 0 64px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.lzg .eyebrow{color:#8FA8FF}
+.lzg-title{color:#fff;font-size:clamp(28px,3.2vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-top:14px}
+.lzg-copy p{color:#C9D0EA;font-size:16.5px;line-height:1.6;margin-top:16px;max-width:470px}
+.lzg-cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.lzg-city{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 13.5px var(--font);cursor:pointer;transition:background .25s,border-color .25s}
+.lzg-city::before{content:"";width:7px;height:7px;border-radius:50%;background:#8FA8FF;transition:background .25s}
+.lzg-city:hover{border-color:rgba(255,255,255,.4)}
+.lzg-city[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.lzg-city[aria-pressed="true"]::before{background:var(--yellow)}
+.lzg-city:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.lzg-copy .btn{margin-top:28px}
+.lzg-globe{position:relative;width:100%;max-width:600px;aspect-ratio:1/1;margin-left:auto;cursor:grab;touch-action:pan-y;opacity:0;transform:translateY(4%) scale(.94);transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.2,.7,.2,1);background:radial-gradient(closest-side,rgba(46,91,255,.22),transparent 72%)}
+.lzg-globe.is-ready{opacity:1;transform:none}
+.lzg-globe.is-dragging{cursor:grabbing}
+.lzg-globe canvas{display:block;width:100%;height:100%}
+.lzg-labels{position:absolute;inset:0;pointer-events:none}
+.lzg-label{--pin:22px;position:absolute;inset:0 auto auto 0;width:0;height:0;color:#fff;font:600 13px/1 var(--font);white-space:nowrap;will-change:transform,opacity}
+.lzg-pin{position:absolute;inset:auto auto 0 calc(var(--pin) / -2);width:var(--pin);height:calc(var(--pin) * 1.25);color:var(--blue);filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .4s}
+.lzg-label span{position:absolute;inset:auto auto calc(var(--pin) * .6) calc(var(--pin) * .7);padding:4px 10px;border-radius:99px;background:rgba(10,19,56,.7);text-shadow:0 1px 6px rgba(0,0,0,.8);transition:background-color .4s,color .4s}
+.lzg-label.is-left span{inset:auto calc(var(--pin) * .7) calc(var(--pin) * .6) auto}
+.lzg-label.is-active .lzg-pin{color:var(--yellow);transform:scale(1.25)}
+.lzg-label.is-active span{background:var(--yellow);color:var(--navy);text-shadow:none}
+@media (max-width:980px){.lzg{grid-template-columns:minmax(0,1fr);gap:24px}.lzg-globe{margin:0 auto;max-width:520px}}
+@media (prefers-reduced-motion:reduce){.lzg-globe{opacity:1;transform:none}}
+/* GLOBE-END */
 /* LZC-START */
 /* ===== LinkZone FAQ chat bot ===== */
 .lzc{position:fixed;right:20px;bottom:20px;z-index:60;font-family:var(--font);color:var(--navy)}
@@ -1736,6 +1763,23 @@ td.us .cell{color:var(--navy);font-weight:600}
 
 <footer class="footer">
   <div class="wrap">
+    <!-- GLOBE-START -->
+    <div class="lzg">
+      <div class="lzg-copy">
+        <span class="eyebrow">Your buyer markets</span>
+        <h2 class="lzg-title">Links on the sites your buyers read in the US, UK and Europe</h2>
+        <p>Tell us the countries you sell in. We shortlist publishers those buyers already read, and you approve every one before outreach starts.</p>
+        <div class="lzg-cities" role="group" aria-label="Turn the globe to a city">
+          <button type="button" class="lzg-city" aria-pressed="true">London</button>
+          <button type="button" class="lzg-city" aria-pressed="false">New York</button>
+          <button type="button" class="lzg-city" aria-pressed="false">San Francisco</button>
+          <button type="button" class="lzg-city" aria-pressed="false">Berlin</button>
+        </div>
+        <a href="#free-plan" class="btn btn-yellow" data-focus-quote>Get my free link plan</a>
+      </div>
+      <div class="lzg-globe" aria-hidden="true" data-texture="earth-night.webp"></div>
+    </div>
+<!-- GLOBE-END -->
     <div class="footer-top">
       <div class="footer-about">
         <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Link<span class="logo-z">Zone</span></span></a>
@@ -2244,5 +2288,18 @@ td.us .cell{color:var(--navy);font-weight:600}
 })();
 </script>
 <!-- REVIEW-END -->
+<!-- GLOBE-START -->
+<script>
+(function(){
+  // load three.js and the globe only when the footer comes near, so the page stays fast
+  var host = document.querySelector('.lzg-globe'); if(!host) return;
+  function load(src){ return new Promise(function(ok, bad){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); }
+  function go(){ load('three.min.js').then(function(){ return load('lz-globe.js'); }).catch(function(){ host.style.display = 'none'; }); }
+  if(!('IntersectionObserver' in window)){ go(); return; }
+  var io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); go(); } }, {rootMargin:'600px 0px'});
+  io.observe(host);
+})();
+</script>
+<!-- GLOBE-END -->
 </body>
 </html>
