@@ -19,7 +19,7 @@
   "description": "Link building agency for SaaS companies: editorial backlinks, links to high-intent pages, digital PR, linkable assets, technical SEO and AI search visibility.",
   "url": "https://www.linkzoneapp.com/",
   "email": "muneeb@linkzoneapp.com",
-  "sameAs": ["https://www.linkedin.com/company/linkzoneapp/"],
+  "sameAs": ["https://www.linkedin.com/company/linkzoneapp/", "https://www.facebook.com/linkzone1000", "https://www.instagram.com/linkzone_app/"],
   "address": {"@type": "PostalAddress", "streetAddress": "167-169 Great Portland Street, 5th Floor", "addressLocality": "London", "postalCode": "W1W 5PF", "addressCountry": "GB"},
   "priceRange": "From $2,500 per month",
   "areaServed": "Worldwide",
@@ -501,9 +501,14 @@ td.us .cell{color:var(--navy);font-weight:600}
 .footer-about address{font-style:normal;margin-top:16px;line-height:1.8}
 .footer-about address a{color:#fff}
 .footer-social{display:flex;gap:10px;margin-top:18px}
-.footer-social a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);transition:background .2s,transform .2s}
-.footer-social a:hover{background:var(--blue);transform:translateY(-2px)}
-.footer-social .ico{width:18px;height:18px;fill:currentColor;stroke:none}
+.footer-social a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;border:0;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s,filter .2s}
+.footer-social a:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 10px 18px -6px rgba(0,0,0,.55)}
+.footer-social .s-li{background:#0A66C2}
+.footer-social .s-fb{background:#1877F2}
+.footer-social .s-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.footer-social .ico{width:19px;height:19px;fill:currentColor;stroke:none}
+.footer-social .ico.ig{fill:none;stroke:currentColor;stroke-width:2}
+.footer-social .ico.ig .dot{fill:currentColor;stroke:none}
 .footer h3{color:#fff;font-size:14px;font-weight:700;letter-spacing:0;margin-bottom:14px}
 .footer ul{display:grid;gap:9px}
 .footer ul a{color:#C9D0EA}
@@ -1784,7 +1789,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       <div class="footer-about">
         <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Link<span class="logo-z">Zone</span></span></a>
         <p>Editorial backlinks and SEO for SaaS companies. Every site approved by you, every link tracked, lost links replaced.</p>
-        <address><strong>UK Office (Registered)</strong><br>167-169 Great Portland Street<br>5th Floor, London W1W 5PF<br>United Kingdom<br><a href="mailto:muneeb@linkzoneapp.com">muneeb@linkzoneapp.com</a><br><a href="mailto:muneebbacklinks@gmail.com">muneebbacklinks@gmail.com</a></address><div class="footer-social"><a href="https://www.linkedin.com/company/linkzoneapp/" target="_blank" rel="noopener" aria-label="LinkZone on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+        <address><strong>UK Office (Registered)</strong><br>167-169 Great Portland Street<br>5th Floor, London W1W 5PF<br>United Kingdom<br><a href="mailto:muneeb@linkzoneapp.com">muneeb@linkzoneapp.com</a><br><a href="mailto:muneebbacklinks@gmail.com">muneebbacklinks@gmail.com</a></address><div class="footer-social"><a href="https://www.linkedin.com/company/linkzoneapp/" target="_blank" rel="noopener" aria-label="LinkZone on LinkedIn" class="s-li"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://www.facebook.com/linkzone1000" target="_blank" rel="noopener" aria-label="LinkZone on Facebook" class="s-fb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a><a href="https://www.instagram.com/linkzone_app/" target="_blank" rel="noopener" aria-label="LinkZone on Instagram" class="s-ig"><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1.1" class="dot"/></svg></a></div>
       </div>
       <div>
         <h3>Link building</h3>
