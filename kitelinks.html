@@ -665,6 +665,92 @@ td.us .cell{color:var(--navy);font-weight:600}
 .types{margin-top:56px}
 .types .sub-lead{color:var(--ink-2);margin:-8px 0 18px;max-width:640px}
 @media (max-width:980px){.single{grid-template-columns:1fr;max-width:620px}}
+/* LZC-START */
+/* ===== LinkZone FAQ chat bot ===== */
+.lzc{position:fixed;right:20px;bottom:20px;z-index:60;font-family:var(--font);color:var(--navy)}
+.lzc-launch{position:relative;width:60px;height:60px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 28px rgba(30,79,240,.38),0 2px 6px rgba(14,21,48,.12);transition:transform .18s,background .18s}
+.lzc-launch:hover{background:var(--blue-600);transform:translateY(-2px)}
+.lzc-launch:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.lzc-launch svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,opacity .2s}
+.lzc-launch .lzc-ic-x{position:absolute;opacity:0;transform:rotate(-90deg)}
+.lzc.is-open .lzc-launch .lzc-ic-chat{opacity:0;transform:rotate(90deg)}
+.lzc.is-open .lzc-launch .lzc-ic-x{opacity:1;transform:none}
+.lzc-launch::after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--bar-green);border:2.5px solid #fff}
+.lzc.is-open .lzc-launch::after{display:none}
+
+/* greeting bubble */
+.lzc-teaser{position:absolute;right:0;bottom:74px;width:268px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:14px 40px 14px 16px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.lzc-teaser.is-shown{opacity:1;transform:none;pointer-events:auto}
+.lzc.is-open .lzc-teaser{display:none}
+.lzc-teaser-btn{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.lzc-status{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
+.lzc-status i{width:8px;height:8px;border-radius:50%;background:var(--bar-green);box-shadow:0 0 0 3px rgba(25,178,90,.18)}
+.lzc-status small{font-weight:500;color:var(--muted)}
+.lzc-teaser-msg{margin-top:8px;font-size:15px;line-height:1.4}
+.lzc-teaser-x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.lzc-teaser-x:hover{background:var(--blue-50);color:var(--navy)}
+.lzc-teaser-x svg,.lzc-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* panel */
+.lzc-panel{position:absolute;right:0;bottom:76px;width:380px;max-width:calc(100vw - 40px);height:min(600px,calc(100vh - 120px));height:min(600px,calc(100dvh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 4px rgba(14,21,48,.05),0 28px 70px rgba(14,21,48,.22);overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);transform-origin:bottom right;pointer-events:none;visibility:hidden;transition:opacity .22s,transform .22s,visibility 0s .22s}
+.lzc.is-open .lzc-panel{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s,transform .22s,visibility 0s}
+.lzc-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--blue);color:#fff}
+.lzc-ava{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.lzc-ava svg{width:26px;height:26px}
+.lzc-head-t{flex:1;min-width:0}
+.lzc-head-t b{display:block;font-size:16px;line-height:1.2}
+.lzc-head-t span{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.9;margin-top:2px}
+.lzc-head-t span i{width:7px;height:7px;border-radius:50%;background:#5BE38F}
+.lzc-close{width:40px;height:40px;border-radius:12px;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.lzc-close:hover{background:rgba(255,255,255,.14)}
+.lzc-close:focus-visible,.lzc-teaser-x:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+
+.lzc-log{flex:1;overflow-y:auto;padding:18px 14px 8px;background:var(--blue-50);display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.lzc-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5;word-wrap:break-word;animation:lzcIn .22s ease-out}
+.lzc-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.lzc-msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.lzc-msg p{margin:0}
+.lzc-msg p+p,.lzc-msg ul+p,.lzc-msg p+ul{margin-top:8px}
+.lzc-msg ul{margin:6px 0 0;padding-left:18px;list-style:disc}
+.lzc-msg li{margin:3px 0;padding-left:2px}
+.lzc-msg li::marker{color:var(--blue)}
+.lzc-log{position:relative}
+.lzc-msg a{color:var(--blue);font-weight:600}
+.lzc-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lzc-cta a,.lzc-cta button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:10px;border:0;background:var(--blue);color:#fff!important;font:700 13px/1 var(--font);text-decoration:none;cursor:pointer}
+.lzc-cta a.ghost,.lzc-cta button.ghost{background:#fff;color:var(--blue)!important;border:1.5px solid var(--blue-200)}
+.lzc-cta a:hover,.lzc-cta button:hover{filter:brightness(1.07)}
+.lzc-typing{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:6px}
+.lzc-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5;animation:lzcDot 1s infinite}
+.lzc-typing i:nth-child(2){animation-delay:.15s}.lzc-typing i:nth-child(3){animation-delay:.3s}
+
+.lzc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 12px;background:var(--blue-50);border-top:1px solid var(--line)}
+.lzc-chips:empty{display:none}
+.lzc-chip{min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--blue-200);background:#fff;color:var(--blue);font:600 13px/1.2 var(--font);cursor:pointer;transition:background .15s,border-color .15s}
+.lzc-chip:hover{background:var(--blue-100);border-color:var(--blue)}
+.lzc-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.lzc-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.lzc-form input{flex:1;min-width:0;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:500 16px var(--font);color:var(--navy);background:#fff}
+.lzc-form input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,240,.15)}
+.lzc-form button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lzc-form button:hover{background:var(--blue-600)}
+.lzc-form button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lzc-foot{padding:0 12px 10px;background:#fff;font-size:12px;color:var(--muted);text-align:center}
+
+@keyframes lzcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lzcDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+@media (max-width:520px){
+  .lzc{right:14px;bottom:14px}
+  .lzc-launch{width:56px;height:56px}
+  .lzc-teaser{width:min(260px,calc(100vw - 28px));bottom:68px}
+  .lzc.is-open .lzc-launch{display:none}
+  html.lzc-lock,html.lzc-lock body{overflow:hidden}
+  .lzc-panel{position:fixed;inset:0;width:100%;max-width:none;height:100%;border-radius:0;border:0;transform:translateY(24px)}
+}
+@media print{.lzc{display:none}}
+/* LZC-END */
 </style>
 
 </head>
@@ -1662,6 +1748,39 @@ td.us .cell{color:var(--navy);font-weight:600}
     </div>
   </div>
 </footer>
+<!-- LZC-START -->
+<!-- LinkZone FAQ chat bot -->
+<div class="lzc" id="lzc">
+  <div class="lzc-teaser" id="lzc-teaser">
+    <button type="button" class="lzc-teaser-btn" id="lzc-teaser-open">
+      <span class="lzc-status"><i></i>Online <small>· LinkZone assistant</small></span>
+      <span class="lzc-teaser-msg" style="display:block">👋 Hi! How can I help you today?</span>
+    </button>
+    <button type="button" class="lzc-teaser-x" id="lzc-teaser-x" aria-label="Hide message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  </div>
+
+  <div class="lzc-panel" id="lzc-panel" role="dialog" aria-modal="false" aria-labelledby="lzc-title">
+    <div class="lzc-head">
+      <span class="lzc-ava"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <div class="lzc-head-t"><b id="lzc-title">LinkZone assistant</b><span><i></i>Online · replies instantly</span></div>
+      <button type="button" class="lzc-close" id="lzc-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+    </div>
+    <div class="lzc-log" id="lzc-log" aria-live="polite"></div>
+    <div class="lzc-chips" id="lzc-chips" aria-label="Suggested questions"></div>
+    <form class="lzc-form" id="lzc-form" autocomplete="off">
+      <label for="lzc-input" class="sr-only">Type your question</label>
+      <input id="lzc-input" type="text" placeholder="Ask about prices, links, timelines…" maxlength="300">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/></svg></button>
+    </form>
+    <p class="lzc-foot">Need a person? <a href="mailto:muneeb@linkzoneapp.com">muneeb@linkzoneapp.com</a></p>
+  </div>
+
+  <button type="button" class="lzc-launch" id="lzc-launch" aria-expanded="false" aria-controls="lzc-panel" aria-label="Open chat">
+    <svg class="lzc-ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg>
+    <svg class="lzc-ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+  </button>
+</div>
+<!-- LZC-END -->
 
 <script>
 (function(){
@@ -1849,5 +1968,202 @@ td.us .cell{color:var(--navy);font-weight:600}
   }
 })();
 </script>
+<!-- LZC-START -->
+<script>
+/* LinkZone FAQ chat bot. Answers come from the site's own content; no external service. */
+(function(){
+  var doc = document, root = doc.getElementById('lzc');
+  if(!root) return;
+  var EMAIL = 'muneeb@linkzoneapp.com';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // label: chip text. keys: words that point to this answer. a: answer HTML. cta: buttons. next: follow-up chips.
+  var KB = {
+    pricing:{label:'Pricing and packages', keys:['price','pricing','cost','costs','package','packages','plan','plans','how much','budget','starter','growth','scale','monthly','month','fee','rate','charge','expensive','cheap','$'],
+      a:'<p>Three monthly packages. Every site meets a minimum DR and traffic floor:</p><ul><li><b>Starter</b> $2,500/mo: 10 links, DR 40+, 2K+ traffic</li><li><b>Growth</b> $4,500/mo: 20 links, DR 50+, 5K+ traffic</li><li><b>Scale</b> $6,000/mo: 30 links, DR 60+, 10K+ traffic</li></ul><p>Need fewer links? Single links are $250 each.</p>',
+      cta:[{t:'See all packages',h:'#pricing'}], next:['single','custom','approve']},
+    single:{label:'Can I buy single links?', keys:['single','one link','few links','a few','couple','order just','buy just','small order','per link','one-off','one off','without plan','no plan','guest post','insertion','niche edit','calculator','70+'],
+      a:'<p>Yes. Single links are <b>$250 per link</b>, writing included, with no monthly plan.</p><p>Same rules as the packages: DR 40+ sites with real organic traffic, one link per domain, and you approve each site first. Guest post or link insertion, your choice. DR 70+ placements on request.</p>',
+      cta:[{t:'Link cost calculator',h:'#single-links'}], next:['approve','speed','freeplan']},
+    custom:{label:'Custom or white-label', keys:['custom','white label','white-label','whitelabel','agency','agencies','reseller','resell','my clients','own logo'],
+      a:'<p>Yes. You can build a custom package: choose the number of links, the DR and traffic floor, the target countries and your budget.</p><p>Agencies can buy white-label links with their own logo on the reports.</p>',
+      cta:[{t:'Build a custom package',focus:true}], next:['pricing','approve','contact']},
+    approve:{label:'Do I approve the sites?', keys:['approve','approval','see the sites','choose sites','pick sites','which sites','site list','shortlist','publisher','publishers','dr','domain rating','traffic','country','countries','quality'],
+      a:'<p>Yes. You set the minimum DR, organic traffic and country. We shortlist sites from our publisher database and you approve or reject each one before outreach starts.</p>',
+      next:['pbn','speed','lost']},
+    speed:{label:'How fast are results?', keys:['fast','how long','time','timeline','when','days','weeks','months','results','rank','ranking','rankings','quick','soon'],
+      a:'<p>The first links usually go live within <b>14 days</b>. Google tends to reflect them in 6 to 12 weeks. Competitive SaaS terms take 4 to 6 months of steady link building.</p>',
+      cta:[{t:'How it works',h:'#how'}], next:['guarantee','lost','pricing']},
+    lost:{label:'What if a link is removed?', keys:['removed','remove','lost','drop','drops','disappear','deleted','replace','replacement','refund','money back','warranty'],
+      a:'<p>We check every link each month. If one disappears within <b>12 months</b>, we replace it with a link of the same DR or higher, or refund that link.</p><p>Every live link is listed in a shared sheet the day it goes up.</p>',
+      next:['pbn','guarantee','freeplan']},
+    pbn:{label:'Do you use PBNs?', keys:['pbn','pbns','link farm','farms','spam','spammy','safe','penalty','penalties','black hat','automated','sitewide','footer'],
+      a:'<p>No. Every site has real organic traffic, publishes for real readers and is checked by a person on our team.</p><p>Never in any package: PBNs or link farms, automated outreach, sites that only exist to sell links, footer or sitewide links.</p>',
+      next:['approve','guarantee','pricing']},
+    guarantee:{label:'Can you guarantee rankings?', keys:['guarantee','guaranteed','first page','page one','page 1','top 10','promise','sure'],
+      a:'<p>No, and be careful with anyone who does. Google decides rankings.</p><p>We guarantee what we control: the DR and traffic of every site, one link per domain, and a replacement if a link drops.</p>',
+      next:['speed','lost','freeplan']},
+    seo:{label:'SEO beyond links', keys:['seo','technical','keyword','keywords','content','strategy','digital pr','pr','press','ai search','chatgpt','perplexity','geo','aeo','linkable','assets','services','service'],
+      a:'<p>Yes. Alongside links we offer:</p><ul><li>Links to pricing and feature pages, from $1,800/mo</li><li>Digital PR and brand mentions, from $4,000</li><li>Linkable assets, from $2,500</li><li>Keyword research and content strategy, from $1,200/mo</li><li>Technical SEO for SaaS sites, from $1,500/mo</li><li>AI search visibility, from $1,200/mo</li></ul>',
+      cta:[{t:'See all services',h:'#services'}], next:['audit','pricing','freeplan']},
+    audit:{label:'Backlink gap audit', keys:['audit','gap','competitor','competitors','analysis','ahrefs','semrush'],
+      a:'<p>The backlink gap audit is <b>$900 once</b> and takes 10 days.</p><p>We pull the backlink profiles of your top five competitors and list every site that links to them but not to you, sorted by how easy it is to win.</p>',
+      cta:[{t:'Order the audit',focus:true}], next:['freeplan','pricing','seo']},
+    niches:{label:'Which niches?', keys:['niche','niches','industry','industries','hr','fintech','dev tools','devtools','martech','ai tools','saas','b2b','software','my niche'],
+      a:'<p>We build links for SaaS companies in five niches: <b>HR tech, fintech, dev tools, martech and AI tools</b>.</p><p>Each niche needs different sites, so we keep a separate publisher list for each one.</p>',
+      cta:[{t:'See niches',h:'#niches'}], next:['approve','pricing','freeplan']},
+    freeplan:{label:'Get a free link plan', keys:['free','free plan','link plan','start','get started','proposal','quote','estimate','sign up','begin','order','buy','hire'],
+      a:'<p>Tell us your site and two competitors. In <b>48 hours</b> you get the links they have that you don\'t, the 10 easiest to win and an honest price.</p><p>The form takes about 3 minutes, and you keep the plan even if you never hire us.</p>',
+      cta:[{t:'Get my free link plan',focus:true}], next:['pricing','contact']},
+    contact:{label:'Talk to a person', keys:['contact','email','mail','call','talk','person','human','someone','team member','phone','meeting','book','reach','office','address','london','uk'],
+      a:'<p>Email us at <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>, or book a free 20-minute call through the free link plan form.</p><p>Our registered office is at 167-169 Great Portland Street, London W1W 5PF.</p>',
+      cta:[{t:'Email us',h:'mailto:'+EMAIL},{t:'Book a free call',focus:true,ghost:true}], next:['team','pricing']},
+    team:{label:'Who is the team?', keys:['team','who','founder','ceo','owner','muneeb','rehan','people','staff','about','company'],
+      a:'<p>LinkZone is led by <b>Muhammad Muneeb</b>, Chief Executive Officer. <b>Rehan Anwar</b> runs link building and outreach.</p>',
+      cta:[{t:'Meet the team',h:'#team'}], next:['contact','freeplan']},
+    results:{label:'Case studies', keys:['case','case study','case studies','results','proof','example','examples','reviews','clients','portfolio'],
+      a:'<p>Our results section shows before and after numbers for SaaS link campaigns: referring domains, DR, organic traffic and signups.</p>',
+      cta:[{t:'See results',h:'#results'},{t:'Read reviews',h:'#reviews',ghost:true}], next:['pricing','freeplan']}
+  };
+  var START = ['pricing','single','speed','approve','lost','contact'];
+  var SMALL = [
+    {re:/^(hi|hey|hello|hallo|salam|assalam|aoa|yo|good (morning|afternoon|evening))\b/i, a:'<p>Hi! Ask me about prices, single links, timelines or how we choose sites.</p>', next:START},
+    {re:/\b(thanks|thank you|thx|ty|great|ok|okay|cool|perfect)\b/i, a:'<p>Happy to help. Anything else?</p>', next:['freeplan','contact']}
+  ];
+
+  var launch = doc.getElementById('lzc-launch'), panel = doc.getElementById('lzc-panel'),
+      log = doc.getElementById('lzc-log'), chips = doc.getElementById('lzc-chips'),
+      form = doc.getElementById('lzc-form'), input = doc.getElementById('lzc-input'),
+      closeBtn = doc.getElementById('lzc-close'), teaser = doc.getElementById('lzc-teaser');
+  var started = false, busy = false, mobile = window.matchMedia('(max-width:520px)');
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function scrollEnd(){ log.scrollTop = log.scrollHeight; }
+
+  function addMsg(html, who){
+    var d = doc.createElement('div');
+    d.className = 'lzc-msg ' + who;
+    d.innerHTML = html;
+    log.appendChild(d); scrollEnd();
+    return d;
+  }
+  function addCta(msg, list){
+    if(!list || !list.length) return;
+    var w = doc.createElement('div'); w.className = 'lzc-cta';
+    list.forEach(function(c){
+      var el;
+      if(c.focus){
+        el = doc.createElement('button'); el.type = 'button';
+        el.addEventListener('click', goQuote);
+      } else {
+        el = doc.createElement('a'); el.href = c.h;
+        if(c.h.charAt(0) === '#') el.addEventListener('click', function(){ if(mobile.matches) setOpen(false); });
+      }
+      if(c.ghost) el.className = 'ghost';
+      el.textContent = c.t;
+      w.appendChild(el);
+    });
+    msg.appendChild(w); scrollEnd();
+  }
+  function setChips(ids){
+    chips.innerHTML = '';
+    (ids || []).forEach(function(id){
+      var k = KB[id]; if(!k) return;
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'lzc-chip';
+      b.textContent = k.label;
+      b.addEventListener('click', function(){ ask(k.label, id); });
+      chips.appendChild(b);
+    });
+  }
+  function reply(html, cta, next){
+    busy = true; setChips([]);
+    var t = doc.createElement('div'); t.className = 'lzc-typing'; t.setAttribute('aria-hidden','true');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(t); scrollEnd();
+    setTimeout(function(){
+      t.remove();
+      var m = addMsg(html, 'bot'); addCta(m, cta); setChips(next); busy = false;
+      // keep the start of a long answer in view instead of jumping to its end
+      if(m.offsetHeight > log.clientHeight - 40) log.scrollTop = m.offsetTop - 12; else scrollEnd();
+    }, reduce ? 0 : 550);
+  }
+
+  function match(text){
+    var q = ' ' + text.toLowerCase().replace(/[^a-z0-9$+\- ]/g,' ').replace(/\s+/g,' ') + ' ';
+    var best = null, score = 0;
+    Object.keys(KB).forEach(function(id){
+      var s = 0;
+      KB[id].keys.forEach(function(k){
+        var hit = k.length <= 3 ? q.indexOf(' ' + k + ' ') > -1 : q.indexOf(k) > -1;
+        if(hit) s += k.indexOf(' ') > -1 ? 2 : 1;   // phrases count double
+      });
+      if(id === 'single' && / ([1-9]|one|two|three|four|five|six|seven|eight|nine) (back)?links? /.test(q)) s += 2;   // "3 links", "five backlinks"
+      if(s > score){ score = s; best = id; }
+    });
+    return best;
+  }
+  function ask(text, id){
+    if(busy) return;
+    addMsg(esc(text), 'me');
+    if(!id) id = match(text);
+    if(id){ var k = KB[id]; reply(k.a, k.cta, k.next); return; }
+    for(var i = 0; i < SMALL.length; i++){
+      if(SMALL[i].re.test(text.trim())){ reply(SMALL[i].a, null, SMALL[i].next); return; }
+    }
+    reply('<p>I don\'t have an answer for that yet. Our team can help: email <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> or get a free link plan and we reply within 48 hours.</p>',
+      [{t:'Get my free link plan',focus:true},{t:'Email us',h:'mailto:'+EMAIL,ghost:true}], START);
+  }
+
+  function goQuote(){
+    setOpen(false);
+    var cta = doc.querySelector('.header [data-focus-quote]') || doc.querySelector('[data-focus-quote]');
+    if(cta) cta.click(); else location.hash = '#free-plan';
+  }
+
+  function setOpen(open){
+    root.classList.toggle('is-open', open);
+    launch.setAttribute('aria-expanded', String(open));
+    launch.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+    doc.documentElement.classList.toggle('lzc-lock', open && mobile.matches);
+    if(open){
+      hideTeaser(true);
+      if(!started){
+        started = true;
+        addMsg('<p>👋 Hi! I\'m the LinkZone assistant.</p><p>Ask me about prices, timelines or how we choose sites, or pick a question below.</p>', 'bot');
+        setChips(START);
+      }
+      setTimeout(function(){ (mobile.matches ? closeBtn : input).focus({preventScroll:true}); }, reduce ? 0 : 230);
+    }
+  }
+  function hideTeaser(remember){
+    teaser.classList.remove('is-shown');
+    if(remember){ try{ sessionStorage.setItem('lzc-teaser','1'); }catch(e){} }
+  }
+
+  launch.addEventListener('click', function(){
+    var open = !root.classList.contains('is-open');
+    setOpen(open);
+    if(!open) launch.focus();
+  });
+  closeBtn.addEventListener('click', function(){ setOpen(false); launch.focus(); });
+  doc.getElementById('lzc-teaser-open').addEventListener('click', function(){ setOpen(true); });
+  doc.getElementById('lzc-teaser-x').addEventListener('click', function(){ hideTeaser(true); });
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && root.classList.contains('is-open')){ setOpen(false); launch.focus(); }
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = input.value.trim();
+    if(!v || busy) return;
+    input.value = '';
+    ask(v);
+  });
+
+  // greeting bubble once per visit, after a short delay
+  var seen = false; try{ seen = sessionStorage.getItem('lzc-teaser') === '1'; }catch(e){}
+  if(!seen) setTimeout(function(){ if(!root.classList.contains('is-open')) teaser.classList.add('is-shown'); }, 4000);
+})();
+</script>
+<!-- LZC-END -->
 </body>
 </html>
