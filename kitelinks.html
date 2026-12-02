@@ -2053,6 +2053,57 @@ td.us .cell{color:var(--navy);font-weight:600}
   }
 })();
 </script>
+<!-- REVIEW-START -->
+<script>
+(function(){
+  // FAQ: smooth open and close, one answer open at a time
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.faq details'));
+  function ans(d){ return d.querySelector('.ans'); }
+  function close(d){
+    if(!d.open || d._busy) return;
+    if(reduce){ d.open = false; return; }
+    d._busy = true; d.classList.add('is-closing');
+    var a = ans(d), h = a.offsetHeight;
+    var an = a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}], {duration:280, easing:'cubic-bezier(.4,0,.2,1)'});
+    an.onfinish = function(){ d.open = false; d._busy = false; d.classList.remove('is-closing'); };
+  }
+  function open(d){
+    items.forEach(function(o){ if(o !== d) close(o); });
+    d.open = true;
+    if(reduce) return;
+    var a = ans(d), h = a.scrollHeight;
+    d._busy = true;
+    var an = a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}], {duration:360, easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish = function(){ d._busy = false; };
+  }
+  items.forEach(function(d){
+    d.querySelector('summary').addEventListener('click', function(e){
+      e.preventDefault();
+      if(d._busy) return;
+      d.open ? close(d) : open(d);
+    });
+  });
+  // "Ask our assistant" opens the chat bot
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){
+    b.addEventListener('click', function(){ var l = document.getElementById('lzc-launch'); if(l && l.getAttribute('aria-expanded') !== 'true') l.click(); });
+  });
+})();
+</script>
+<!-- REVIEW-END -->
+<!-- GLOBE-START -->
+<script>
+(function(){
+  // load three.js and the globe only when the footer comes near, so the page stays fast
+  var host = document.querySelector('.lzg-globe'); if(!host) return;
+  function load(src){ return new Promise(function(ok, bad){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); }
+  function go(){ load('three.min.js').then(function(){ return load('lz-globe.js'); }).catch(function(){ host.style.display = 'none'; }); }
+  if(!('IntersectionObserver' in window)){ go(); return; }
+  var io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); go(); } }, {rootMargin:'600px 0px'});
+  io.observe(host);
+})();
+</script>
+<!-- GLOBE-END -->
 <!-- LZC-START -->
 <script>
 /* LinkZone FAQ chat bot. Answers come from the site's own content; no external service. */
@@ -2068,7 +2119,7 @@ td.us .cell{color:var(--navy);font-weight:600}
       a:'<p>Three monthly packages. Every site meets a minimum DR and traffic floor:</p><ul><li><b>Starter</b> $2,500/mo: 10 links, DR 40+, 2K+ traffic</li><li><b>Growth</b> $4,500/mo: 20 links, DR 50+, 5K+ traffic</li><li><b>Scale</b> $6,000/mo: 30 links, DR 60+, 10K+ traffic</li></ul><p>Need fewer links? Single links are $250 each.</p>',
       cta:[{t:'See all packages',h:'#pricing'}], next:['single','custom','approve']},
     single:{label:'Can I buy single links?', keys:['single','one link','few links','a few','couple','order just','buy just','small order','per link','one-off','one off','without plan','no plan','guest post','insertion','niche edit','calculator','70+'],
-      a:'<p>Yes. Single links are <b>$250 per link</b>, writing included, with no monthly plan.</p><p>Same rules as the packages: DR 40+ sites with real organic traffic, one link per domain, and you approve each site first. Guest post or link insertion, your choice. DR 70+ placements on request.</p>',
+      a:'<p>Single links are <b>$250 per link</b>, writing included, with no monthly plan.</p><p>Same rules as the packages: DR 40+ sites with real organic traffic, one link per domain, and you approve each site first. Guest post or link insertion, your choice. DR 70+ placements on request.</p>',
       cta:[{t:'Link cost calculator',h:'#single-links'}], next:['approve','speed','freeplan']},
     custom:{label:'Custom or white-label', keys:['custom','white label','white-label','whitelabel','agency','agencies','reseller','resell','my clients','own logo'],
       a:'<p>Yes. You can build a custom package: choose the number of links, the DR and traffic floor, the target countries and your budget.</p><p>Agencies can buy white-label links with their own logo on the reports.</p>',
@@ -2250,56 +2301,5 @@ td.us .cell{color:var(--navy);font-weight:600}
 })();
 </script>
 <!-- LZC-END -->
-<!-- REVIEW-START -->
-<script>
-(function(){
-  // FAQ: smooth open and close, one answer open at a time
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = [].slice.call(document.querySelectorAll('.faq details'));
-  function ans(d){ return d.querySelector('.ans'); }
-  function close(d){
-    if(!d.open || d._busy) return;
-    if(reduce){ d.open = false; return; }
-    d._busy = true; d.classList.add('is-closing');
-    var a = ans(d), h = a.offsetHeight;
-    var an = a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}], {duration:280, easing:'cubic-bezier(.4,0,.2,1)'});
-    an.onfinish = function(){ d.open = false; d._busy = false; d.classList.remove('is-closing'); };
-  }
-  function open(d){
-    items.forEach(function(o){ if(o !== d) close(o); });
-    d.open = true;
-    if(reduce) return;
-    var a = ans(d), h = a.scrollHeight;
-    d._busy = true;
-    var an = a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}], {duration:360, easing:'cubic-bezier(.2,.8,.2,1)'});
-    an.onfinish = function(){ d._busy = false; };
-  }
-  items.forEach(function(d){
-    d.querySelector('summary').addEventListener('click', function(e){
-      e.preventDefault();
-      if(d._busy) return;
-      d.open ? close(d) : open(d);
-    });
-  });
-  // "Ask our assistant" opens the chat bot
-  document.querySelectorAll('[data-open-chat]').forEach(function(b){
-    b.addEventListener('click', function(){ var l = document.getElementById('lzc-launch'); if(l && l.getAttribute('aria-expanded') !== 'true') l.click(); });
-  });
-})();
-</script>
-<!-- REVIEW-END -->
-<!-- GLOBE-START -->
-<script>
-(function(){
-  // load three.js and the globe only when the footer comes near, so the page stays fast
-  var host = document.querySelector('.lzg-globe'); if(!host) return;
-  function load(src){ return new Promise(function(ok, bad){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); }
-  function go(){ load('three.min.js').then(function(){ return load('lz-globe.js'); }).catch(function(){ host.style.display = 'none'; }); }
-  if(!('IntersectionObserver' in window)){ go(); return; }
-  var io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); go(); } }, {rootMargin:'600px 0px'});
-  io.observe(host);
-})();
-</script>
-<!-- GLOBE-END -->
 </body>
 </html>
