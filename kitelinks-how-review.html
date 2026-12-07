@@ -940,10 +940,12 @@ html{touch-action:manipulation}
   .footer-top{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-/* how it works: 3D ring stays put while the steps scroll past (tools/how-ring.py) */
-.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.hw-ring{position:sticky;top:var(--hw-top,96px);align-self:start;height:calc(100vh - 150px);height:calc(100svh - 150px);max-height:620px}
-.hw-ring canvas{display:block;width:100%;height:100%}
+/* how it works: a 3D stage stays put while the steps scroll past (tools/how-ring.py) */
+.hw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px}
+.hw-ring{position:sticky;top:var(--hw-top,96px);align-self:start;height:calc(100vh - 150px);height:calc(100svh - 150px);max-height:640px}
+html:not(.js) .hw-ring{display:none}
+html:not(.js) .hw{grid-template-columns:minmax(0,1fr)}
+.hw-stage{position:relative;width:100%;height:100%;perspective:1500px;perspective-origin:50% 20%}
 .hw-steps{list-style:none;margin:0;padding:6vh 0 12vh}
 .hw-step{display:flex;flex-direction:column;justify-content:center;min-height:56vh}
 .js .hw-step{opacity:.25;transform:translateX(14px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -952,14 +954,119 @@ html{touch-action:manipulation}
 .hw-step:nth-child(4) .step-num b{background:var(--yellow);color:var(--navy)}
 .hw-step h3{font-size:clamp(28px,3.2vw,46px);line-height:1.06;letter-spacing:-.03em;margin-top:18px;max-width:12em}
 .hw-step p{margin-top:14px;color:var(--ink-2);font-size:clamp(15px,1.2vw,18px);max-width:30em}
+
+/* the cards */
+.hs{position:absolute;left:50%;top:50%;width:440px;transform-style:preserve-3d;will-change:transform,opacity}
+.hs-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;font-size:13px;line-height:1.3;color:var(--ink-2);
+  box-shadow:0 1px 0 #EAEFFE,0 2px 0 #E3E9FD,0 3px 0 #DDE5FB,0 4px 0 #D7E0FA,0 5px 0 #D1DBF8,0 6px 0 #CBD6F7,0 7px 0 #C5D1F5,0 8px 0 #BFCCF3,0 34px 60px rgba(30,79,240,.2)}
+.hs .ico{width:14px;height:14px}
+.hs-top{display:flex;align-items:center;gap:10px}
+.hs-top b{color:var(--navy);font-size:15px;font-weight:800}
+.hs-ico{width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.hs-ico .ico{width:16px;height:16px}
+.hs-4 .hs-ico{background:var(--yellow);color:var(--navy)}
+.hs-tag{margin-left:auto;font:500 11px/1 var(--mono);background:var(--blue-50);color:var(--blue-600);padding:6px 8px;border-radius:7px;white-space:nowrap}
+.hs-foot{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-weight:700;color:var(--green)}
+.hs-foot .ico{stroke-width:2.6}
+.hs.is-ghost .hs-card>*{opacity:.3}
+.hs.is-ghost .hs-card{box-shadow:0 1px 0 #EAEFFE,0 2px 0 #E3E9FD,0 3px 0 #DDE5FB,0 4px 0 #D7E0FA,0 10px 30px rgba(30,79,240,.08)}
+@keyframes hsRow{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hsType{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hsTick{to{background:var(--blue);color:#fff}}
+@keyframes hsOut{to{opacity:0}}
+@keyframes hsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes hsDim{to{opacity:.45}}
+@keyframes hsShow{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hsGrow{from{width:0}}
+@keyframes hsStage{to{background:var(--blue-100);color:var(--blue-600)}}
+@keyframes hsLive{to{background:var(--green-bg);color:var(--green)}}
+@keyframes hsScan{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(150px)}}
+@keyframes hsDrop{0%{transform:none}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-3px)}60%{transform:none;background:#FFF6F6}100%{background:#FFF6F6;opacity:.55}}
+@keyframes hsStrike{to{text-decoration:line-through}}
+@keyframes hsOpen{from{max-height:0;padding-top:0;padding-bottom:0;border-top-width:0}to{max-height:40px;padding-top:7px;padding-bottom:7px;border-top-width:1px}}
+
+/* 1 brief: each rule is set in turn */
+.hs-rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.hs-rules li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hs-rules li b{margin-left:auto;color:var(--navy);font-weight:700}
+.hs-rules i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--blue-50);color:transparent;flex:none}
+.hs-rules i .ico{width:12px;height:12px;stroke-width:3}
+.hs-1.is-on .hs-rules li{animation:hsRow .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.hs-1.is-on .hs-rules b{animation:hsType .6s steps(14) both;animation-delay:calc(var(--d) + .2s)}
+.hs-1.is-on .hs-rules i{animation:hsTick .35s ease both;animation-delay:calc(var(--d) + .5s)}
+.hs-rules li:nth-child(1){--d:0s}.hs-rules li:nth-child(2){--d:.35s}.hs-rules li:nth-child(3){--d:.7s}
+.hs-rules li:nth-child(4){--d:1.05s}.hs-rules li:nth-child(5){--d:1.4s}.hs-rules li:nth-child(6){--d:1.75s}
+
+/* 2 shortlist: each site is approved or rejected */
+.hs-table{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.hs-th,.hs-tr{display:grid;grid-template-columns:1.7fr .5fr .7fr 1.1fr;align-items:center;gap:8px;padding:7px 12px}
+.hs-th{background:var(--blue-50);font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hs-tr{border-top:1px solid var(--line);font-weight:600;color:var(--navy)}
+.hs-tr span:not(:first-child){font-family:var(--mono);font-weight:500;color:var(--ink-2)}
+.hs-tr em{position:relative;font-style:normal;justify-self:end;height:22px;min-width:86px}
+.hs-tr s,.hs-tr u{position:absolute;inset:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;text-decoration:none;font:700 11px/1 var(--font)}
+.hs-tr s{background:#F1F2F6;color:#8A90A6}
+.hs-tr u{opacity:0}
+.hs-tr u.y{background:var(--green-bg);color:var(--green)}
+.hs-tr u.n{background:#FDECEC;color:#C0392B}
+.hs-tr u .ico{width:11px;height:11px;stroke-width:3}
+.hs-2 .hs-tr:nth-child(2){--d:.3s}.hs-2 .hs-tr:nth-child(3){--d:.7s}.hs-2 .hs-tr:nth-child(4){--d:1.1s}
+.hs-2 .hs-tr:nth-child(5){--d:1.5s}.hs-2 .hs-tr:nth-child(6){--d:1.9s}.hs-2 .hs-tr:nth-child(7){--d:2.3s}
+.hs-2.is-on .hs-tr s{animation:hsOut .3s both;animation-delay:var(--d)}
+.hs-2.is-on .hs-tr u{animation:hsPop .35s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+.hs-2.is-on .hs-tr.no{animation:hsDim .5s both;animation-delay:var(--d)}
+.hs-2.is-on .hs-tr.no span:first-child{animation:hsStrike .01s both;animation-delay:var(--d)}
+.hs-2 .hs-foot,.hs-4 .hs-foot{opacity:0}
+.hs-2.is-on .hs-foot{animation:hsShow .5s 2.8s both}
+
+/* 3 outreach and writing: the article is written, your link goes in, the pitch moves to live */
+.hs-doc{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.hs-doc i{display:block;height:8px;border-radius:9px;background:#E9EDF7}
+.hs-doc .hs-h{height:12px;width:62%;background:#D5DCEE}
+.hs-doc .hs-l{width:var(--w)}
+.hs-lk{display:flex;align-items:center;gap:6px;margin:0}
+.hs-lk span{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;background:var(--yellow-50);border:1px solid #FFE39A;color:#7A5600;font:600 11px/1 var(--mono);white-space:nowrap}
+.hs-doc>i:nth-child(1){--d:0s}.hs-doc>i:nth-child(2){--d:.25s}.hs-doc>i:nth-child(3){--d:.45s}
+.hs-lk i:first-child{--d:.65s}.hs-lk i:last-child{--d:1.5s}.hs-doc>i:nth-child(5){--d:1.7s}.hs-doc>i:nth-child(6){--d:1.9s}
+.hs-3.is-on .hs-doc i{animation:hsGrow .5s ease both;animation-delay:var(--d)}
+.hs-3.is-on .hs-lk span{animation:hsPop .45s 1s cubic-bezier(.3,1.5,.5,1) both}
+.hs-pipe{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hs-pipe li{display:flex;align-items:center;justify-content:center;gap:5px;height:30px;border-radius:9px;background:#F1F2F6;color:#8A90A6;font:700 11px/1 var(--font)}
+.hs-pipe li:nth-child(1){--d:.3s}.hs-pipe li:nth-child(2){--d:1.1s}.hs-pipe li:nth-child(3){--d:1.9s}.hs-pipe li:nth-child(4){--d:2.6s}
+.hs-3.is-on .hs-pipe li{animation:hsStage .4s both;animation-delay:var(--d)}
+.hs-3.is-on .hs-pipe li:nth-child(4){animation-name:hsLive}
+
+/* 4 track and replace: the monthly check finds a dropped link, a new one replaces it */
+.hs-sheet .hs-tr{grid-template-columns:1.7fr .5fr 1fr}
+.hs-sheet .hs-tr:nth-child(2){border-top:0}
+.hs-sheet em.live{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--green-bg);color:var(--green);font:700 11px/1 var(--font)}
+.hs-drop em s{background:var(--green-bg);color:var(--green)}
+.hs-drop em u{background:#FDECEC;color:#C0392B}
+.hs-new{max-height:0;padding-top:0;padding-bottom:0;overflow:hidden;border-top-width:0;background:var(--yellow-50)}
+.hs-new em s{background:var(--yellow);color:var(--navy)}
+.hs-new em u{background:var(--green-bg);color:var(--green)}
+.hs-scan{position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(rgba(30,79,240,0),rgba(30,79,240,.14),rgba(30,79,240,0));opacity:0;pointer-events:none;z-index:1}
+.hs-4.is-on .hs-scan{animation:hsScan 1.8s .2s ease-in-out both}
+.hs-4.is-on .hs-drop em s{animation:hsOut .2s 1.1s both}
+.hs-4.is-on .hs-drop em u{animation:hsPop .35s 1.1s cubic-bezier(.3,1.5,.5,1) both}
+.hs-4.is-on .hs-drop{animation:hsDrop 1s 1.1s both}
+.hs-4.is-on .hs-drop span:first-child{animation:hsStrike .01s 2.1s both}
+.hs-4.is-on .hs-new{animation:hsOpen .5s 2.3s cubic-bezier(.2,.8,.2,1) both}
+.hs-4.is-on .hs-new em s{animation:hsOut .3s 3.3s both}
+.hs-4.is-on .hs-new em u{animation:hsPop .35s 3.3s cubic-bezier(.3,1.5,.5,1) both}
+.hs-4.is-on .hs-foot{animation:hsShow .5s 3.7s both}
+
 @media (max-width:900px){
   .hw{grid-template-columns:minmax(0,1fr);gap:0}
-  .hw-ring{z-index:2;height:34vh;max-height:none;background:linear-gradient(#fff 80%,rgba(255,255,255,0))}
+  .hw-ring{z-index:2;height:42vh;max-height:none;background:linear-gradient(#fff 84%,rgba(255,255,255,0))}
   .hw-steps{padding:2vh 0 6vh}
   .hw-step{min-height:44vh}
   .js .hw-step{transform:none}
 }
-@media (prefers-reduced-motion:reduce){.js .hw-step{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .hw-step{transition:none;transform:none}
+  .hs.is-on *,.hs.is-on .hs-tr{animation-duration:.01s!important;animation-delay:0s!important}
+}
 </style>
 
 </head>
@@ -1624,7 +1731,54 @@ html{touch-action:manipulation}
       </div>
     </div>
     <div class="hw">
-      <div class="hw-ring" aria-hidden="true"><canvas></canvas></div>
+      <div class="hw-ring" aria-hidden="true"><div class="hw-stage">
+        <div class="hs hs-1"><div class="hs-card">
+          <div class="hs-top"><span class="hs-ico"><svg class="ico"><use href="#i-phone"/></svg></span><b>Your link brief</b><span class="hs-tag">Call, day 1</span></div>
+          <ul class="hs-rules">
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Minimum DR</span><b>40+</b></li>
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Minimum traffic</span><b>2K / month</b></li>
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Target countries</span><b>US, UK, CA</b></li>
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Pages that need links</span><b>/pricing, /features</b></li>
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Competitors checked</span><b>3</b></li>
+            <li><i><svg class="ico"><use href="#i-check"/></svg></i><span>Monthly budget</span><b>Agreed</b></li>
+          </ul>
+        </div></div>
+        <div class="hs hs-2"><div class="hs-card">
+          <div class="hs-top"><span class="hs-ico"><svg class="ico"><use href="#i-globe"/></svg></span><b>Shortlist for you</b><span class="hs-tag">6 sites</span></div>
+          <div class="hs-table">
+            <div class="hs-th"><span>Site</span><span>DR</span><span>Traffic</span><span></span></div>
+            <div class="hs-tr ok"><span>saas•••.com</span><span>58</span><span>24K</span><em><s>Review</s><u class="y"><svg class="ico"><use href="#i-check"/></svg>Approved</u></em></div>
+            <div class="hs-tr no"><span>deals•••.net</span><span>41</span><span>1.2K</span><em><s>Review</s><u class="n"><svg class="ico"><use href="#i-x"/></svg>Rejected</u></em></div>
+            <div class="hs-tr ok"><span>growth•••.io</span><span>63</span><span>38K</span><em><s>Review</s><u class="y"><svg class="ico"><use href="#i-check"/></svg>Approved</u></em></div>
+            <div class="hs-tr ok"><span>devtools•••.com</span><span>52</span><span>11K</span><em><s>Review</s><u class="y"><svg class="ico"><use href="#i-check"/></svg>Approved</u></em></div>
+            <div class="hs-tr no"><span>news•••.biz</span><span>44</span><span>900</span><em><s>Review</s><u class="n"><svg class="ico"><use href="#i-x"/></svg>Rejected</u></em></div>
+            <div class="hs-tr ok"><span>hrtech•••.co</span><span>49</span><span>7K</span><em><s>Review</s><u class="y"><svg class="ico"><use href="#i-check"/></svg>Approved</u></em></div>
+          </div>
+          <p class="hs-foot"><svg class="ico"><use href="#i-check"/></svg>4 approved by you, 2 rejected</p>
+        </div></div>
+        <div class="hs hs-3"><div class="hs-card">
+          <div class="hs-top"><span class="hs-ico"><svg class="ico"><use href="#i-send"/></svg></span><b>Guest post for growth•••.io</b><span class="hs-tag">Day 7-14</span></div>
+          <div class="hs-doc">
+            <i class="hs-h"></i>
+            <i class="hs-l" style="--w:96%"></i><i class="hs-l" style="--w:88%"></i>
+            <p class="hs-lk"><i class="hs-l" style="--w:30%"></i><span><svg class="ico"><use href="#i-link"/></svg>yoursite.com/pricing</span><i class="hs-l" style="--w:22%"></i></p>
+            <i class="hs-l" style="--w:92%"></i><i class="hs-l" style="--w:64%"></i>
+          </div>
+          <ol class="hs-pipe"><li><svg class="ico"><use href="#i-mail"/></svg>Pitched</li><li><svg class="ico"><use href="#i-check"/></svg>Accepted</li><li><svg class="ico"><use href="#i-lang"/></svg>Written</li><li><svg class="ico"><use href="#i-up"/></svg>Live</li></ol>
+        </div></div>
+        <div class="hs hs-4"><div class="hs-card">
+          <div class="hs-top"><span class="hs-ico"><svg class="ico"><use href="#i-link"/></svg></span><b>Your shared link sheet</b><span class="hs-tag">Monthly re-check</span></div>
+          <div class="hs-table hs-sheet">
+            <i class="hs-scan"></i>
+            <div class="hs-tr"><span>saas•••.com</span><span>58</span><em class="live">Live</em></div>
+            <div class="hs-tr"><span>growth•••.io</span><span>63</span><em class="live">Live</em></div>
+            <div class="hs-tr hs-drop"><span>devtools•••.com</span><span>52</span><em class="live"><s>Live</s><u>Dropped</u></em></div>
+            <div class="hs-tr"><span>hrtech•••.co</span><span>49</span><em class="live">Live</em></div>
+            <div class="hs-tr hs-new"><span>cloudops•••.com</span><span>55</span><em class="live"><s>Replaced</s><u>Live</u></em></div>
+          </div>
+          <p class="hs-foot"><svg class="ico"><use href="#i-check"/></svg>Dropped link replaced for free</p>
+        </div></div>
+      </div></div>
       <ol class="hw-steps">
         <li class="hw-step">
           <div class="step-num"><b>1</b><span>Day 1-2</span></div>
@@ -2623,196 +2777,71 @@ html{touch-action:manipulation}
 </script>
 <!-- LZC-END -->
 <script>
-/* How it works: four isometric layers on a canvas, one per step. As you scroll,
-   the top layer lifts away and the next one rises into place. (tools/how-ring.py) */
+/* How it works: four tilted cards, one per step, stacked in 3D. Scrolling lifts the top card away and the
+   next one rises into place; the card in front plays its little story. (tools/how-ring.py) */
 (function () {
   var section = document.getElementById('how');
   var box = section && section.querySelector('.hw-ring');
   if (!box) return;
-  var canvas = box.querySelector('canvas');
-  var ctx = canvas.getContext && canvas.getContext('2d');
-  if (!ctx) { box.style.display = 'none'; return; }
+  var stage = box.querySelector('.hw-stage');
+  var cards = [].slice.call(stage.querySelectorAll('.hs'));
   var steps = [].slice.call(section.querySelectorAll('.hw-step'));
   var header = document.querySelector('.header');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var oneCol = window.matchMedia('(max-width: 900px)');
+  var fit = 1, on = -1;
 
-  var INK = '#0E1530', ACCENT = '#1E4FF0';
-  var C = {top: '#F3F6FF', side: '#DCE4FB', dark: '#C7D2F4', hiTop: '#E6ECFF', hiSide: '#7F9DF8', hiDark: '#4C77FF'};
-  var Y = {top: '#FFF6DC', side: '#FFE39A', dark: '#FFC83D'};
-
-  /* icons, 24x24 line drawings */
-  var I = {
-    target: function (c) { c.arc(12, 12, 7, 0, Math.PI * 2); c.moveTo(15.5, 12); c.arc(12, 12, 3.5, 0, Math.PI * 2); },
-    search: function (c) { c.arc(11, 11, 5.5, 0, Math.PI * 2); c.moveTo(15, 15); c.lineTo(19, 19); },
-    bars: function (c) { c.rect(5, 13, 3, 6); c.rect(10.5, 9, 3, 10); c.rect(16, 5, 3, 14); },
-    trend: function (c) { c.moveTo(4, 17); c.lineTo(9, 11); c.lineTo(13, 14); c.lineTo(20, 6); c.moveTo(15, 6); c.lineTo(20, 6); c.lineTo(20, 11); },
-    globe: function (c) { c.arc(12, 12, 7.5, 0, Math.PI * 2); c.moveTo(4.5, 12); c.lineTo(19.5, 12); c.moveTo(15.5, 12); c.ellipse(12, 12, 3.5, 7.5, 0, 0, Math.PI * 2); },
-    link: function (c) { c.arc(8.5, 12, 3.5, 0, Math.PI * 2); c.moveTo(19, 12); c.arc(15.5, 12, 3.5, 0, Math.PI * 2); },
-    doc: function (c) { c.rect(6, 4, 12, 16); c.moveTo(9, 9); c.lineTo(15, 9); c.moveTo(9, 12); c.lineTo(15, 12); c.moveTo(9, 15); c.lineTo(13, 15); },
-    pencil: function (c) { c.moveTo(5, 19); c.lineTo(8, 18); c.lineTo(18, 8); c.lineTo(16, 6); c.lineTo(6, 16); c.closePath(); },
-    dollar: function (c) { c.arc(12, 12, 7, 0, Math.PI * 2); c.moveTo(14.5, 9); c.bezierCurveTo(13, 7.6, 9.5, 8.2, 9.8, 10.2); c.bezierCurveTo(10.1, 12.4, 14.4, 11.5, 14.4, 14); c.bezierCurveTo(14.3, 16, 10.6, 16.2, 9.3, 14.8); c.moveTo(12, 6.5); c.lineTo(12, 17.5); },
-    chat: function (c) { c.moveTo(5, 6); c.lineTo(19, 6); c.lineTo(19, 15); c.lineTo(11, 15); c.lineTo(7, 19); c.lineTo(7, 15); c.lineTo(5, 15); c.closePath(); },
-    cal: function (c) { c.rect(5, 6, 14, 13); c.moveTo(5, 10); c.lineTo(19, 10); c.moveTo(9, 4); c.lineTo(9, 8); c.moveTo(15, 4); c.lineTo(15, 8); },
-    mail: function (c) { c.rect(4, 7, 16, 11); c.moveTo(4, 8); c.lineTo(12, 14); c.lineTo(20, 8); },
-    send: function (c) { c.moveTo(4, 11.5); c.lineTo(20, 5); c.lineTo(14, 20); c.lineTo(11, 13); c.closePath(); c.moveTo(11, 13); c.lineTo(20, 5); },
-    check: function (c) { c.moveTo(6, 12.5); c.lineTo(10, 16.5); c.lineTo(18, 8); },
-    cross: function (c) { c.moveTo(8, 8); c.lineTo(16, 16); c.moveTo(16, 8); c.lineTo(8, 16); },
-    star: function (c) { c.moveTo(12, 4); c.lineTo(14.4, 9.2); c.lineTo(20, 9.6); c.lineTo(15.7, 13.2); c.lineTo(17, 19); c.lineTo(12, 16); c.lineTo(7, 19); c.lineTo(8.3, 13.2); c.lineTo(4, 9.6); c.lineTo(9.6, 9.2); c.closePath(); }
-  };
-
-  /* projection + primitives */
-  var W = 0, Hc = 0, dpr = 1, S = 1, cx = 0, cy = 0;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; Hc = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(Hc * dpr);
-    S = Math.min(W * 0.4, Hc * 0.58);
-    cx = W / 2; cy = Hc * 0.46;
     if (header) section.style.setProperty('--hw-top', (header.offsetHeight + 16) + 'px');
+    var w = stage.clientWidth, h = stage.clientHeight;
+    fit = Math.max(0.4, Math.min(1, (w - 16) / 470, (h - 16) / 400));
   }
-  function P(x, y, z) { return [cx + x * S, cy + y * S * 0.52 - z * S]; }
-  function poly(pts, fill, stroke, w) {
-    ctx.beginPath();
-    pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
-    ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w || 1.3; ctx.lineJoin = 'round'; ctx.stroke(); }
-  }
-  function arc(ox, oy, r, a0, a1, z, rev, n) {
-    n = n || 16; var out = [];
-    for (var i = 0; i <= n; i++) { var t = rev ? 1 - i / n : i / n, a = a0 + (a1 - a0) * t; out.push(P(ox + Math.cos(a) * r, oy + Math.sin(a) * r, z)); }
-    return out;
-  }
-  function mix(a, b, t) {
-    var pa = a.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
-    var pb = b.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
-    return 'rgb(' + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * t); }).join(',') + ')';
-  }
-  function icon(fn, x, y, z, size, angle, color) {
-    var p = P(x, y, z), s = S * size / 24;
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(s, s * 0.52); ctx.rotate(angle); ctx.translate(-12, -12);
-    ctx.beginPath(); fn(ctx);
-    ctx.strokeStyle = color; ctx.lineWidth = 1.5 / s; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.restore();
-  }
-
-  /* each step is a layer in a stack: Z0 lifts or drops it, SOLID fades it from ghost to solid */
-  var Z0 = 0, SOLID = 1, LAYER_A = 1;
-  function strokeCol() { return 'rgba(14,21,48,' + (0.28 + 0.72 * SOLID).toFixed(3) + ')'; }
-  function fillA() { return LAYER_A * (0.3 + 0.7 * SOLID); }
-
-  /* ring of blocks: {x,y,z,n,rOut,rIn,h,rot,gap,lift(i),icons,iconSize} */
-  function ring(o) {
-    var seg = Math.PI * 2 / o.n, gap = o.gap == null ? 2.4 * Math.PI / 180 : o.gap;
-    var order = Array.apply(null, Array(o.n)).map(function (_, i) { return i; })
-      .sort(function (a, b) { return Math.sin(o.rot + (a + 0.5) * seg) - Math.sin(o.rot + (b + 0.5) * seg); });
-    var stroke = strokeCol();
-    ctx.globalAlpha = fillA();
-    order.forEach(function (i) {
-      var a0 = o.rot + i * seg + gap / 2, a1 = o.rot + (i + 1) * seg - gap / 2, mid = (a0 + a1) / 2;
-      var k = (o.lift ? o.lift(i) : 0) * SOLID;
-      var h = typeof o.h === 'function' ? o.h(i) : o.h;
-      var zb = Z0 + o.z + k * 0.18, zt = zb + h;
-      var top = mix(C.top, C.hiTop, k), side = mix(C.side, C.hiSide, k), dark = mix(C.dark, C.hiDark, k);
-      var cap = function (a) { return [
-        P(o.x + Math.cos(a) * o.rIn, o.y + Math.sin(a) * o.rIn, zb), P(o.x + Math.cos(a) * o.rOut, o.y + Math.sin(a) * o.rOut, zb),
-        P(o.x + Math.cos(a) * o.rOut, o.y + Math.sin(a) * o.rOut, zt), P(o.x + Math.cos(a) * o.rIn, o.y + Math.sin(a) * o.rIn, zt)]; };
-      if (o.rIn > 0 && Math.sin(mid) < 0) poly(arc(o.x, o.y, o.rIn, a0, a1, zb).concat(arc(o.x, o.y, o.rIn, a0, a1, zt, true)), dark, stroke);
-      if (gap > 0) { poly(cap(a0), dark, stroke); poly(cap(a1), dark, stroke); }
-      if (Math.sin(mid) > -0.2) poly(arc(o.x, o.y, o.rOut, a0, a1, zb).concat(arc(o.x, o.y, o.rOut, a0, a1, zt, true)), side, stroke);
-      poly(arc(o.x, o.y, o.rOut, a0, a1, zt).concat(arc(o.x, o.y, o.rIn, a0, a1, zt, true)), top, stroke);
-      if (o.icons && SOLID > 0.05) {
-        var r = (o.rIn + o.rOut) / 2;
-        ctx.globalAlpha = LAYER_A * SOLID;
-        icon(o.icons[i % o.icons.length], o.x + Math.cos(mid) * r, o.y + Math.sin(mid) * r, zt, o.iconSize || 0.15, mid + Math.PI / 2, mix(INK, ACCENT, k));
-        ctx.globalAlpha = fillA();
-      }
-    });
-  }
-  /* cylinder: {x,y,z,r,h,hi,yellow,fn} */
-  function cylinder(o) {
-    var stroke = strokeCol(), k = (o.hi || 0) * SOLID, hi = o.yellow ? Y : {top: C.hiTop, side: C.hiSide};
-    ctx.globalAlpha = fillA();
-    var zb = Z0 + o.z, zt = zb + o.h;
-    poly(arc(o.x, o.y, o.r, 0, Math.PI, zb, false, 24).concat(arc(o.x, o.y, o.r, 0, Math.PI, zt, true, 24)), mix(C.side, hi.side, k), stroke);
-    poly(arc(o.x, o.y, o.r, 0, Math.PI * 2, zt, false, 40), mix(C.top, hi.top, k), stroke);
-    if (o.fn && SOLID > 0.05) { ctx.globalAlpha = LAYER_A * SOLID; icon(o.fn, o.x, o.y, zt, o.r * 0.9, 0, o.yellow ? INK : mix(INK, ACCENT, k)); }
-  }
-  function pulse(t, i, n, speed) { var p = ((t * (speed || 0.6)) % n) - i; return Math.pow(Math.max(0, 1 - Math.abs(p) * 1.4), 1.5); }
-
-  var BRIEF = [I.target, I.search, I.bars, I.globe, I.link, I.doc, I.dollar, I.trend, I.chat, I.cal, I.star, I.pencil];
-  var OK = [0, 2, 3, 5, 6];
-  var LAYERS = [
-    // 1 Call and brief: twelve rules of the brief, one lights up after another
-    function (t, rot) { ring({x: 0, y: 0, z: 0, n: 12, rOut: 1, rIn: 0.6, h: 0.24, rot: rot, icons: BRIEF, lift: function (i) { return pulse(t, i, 12, 1.4); }}); },
-    // 2 Shortlist: the publisher database below, the filtered list on top; approved sites stay lifted
-    function (t, rot) {
-      [[0, -0.5], [-0.55, -0.15], [0.55, -0.15], [-0.4, 0.42], [0.4, 0.42]].forEach(function (p) { cylinder({x: p[0], y: p[1], z: -0.2, r: 0.3, h: 0.14}); });
-      ring({x: 0, y: 0, z: 0, n: 8, rOut: 1, rIn: 0.46, h: 0.22, rot: rot * 0.6, icons: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return OK.indexOf(i) > -1 ? I.check : I.cross; }), iconSize: 0.2,
-        lift: function (i) { return OK.indexOf(i) > -1 ? 0.75 : pulse(t, i, 8, 0.9) * 0.3; }});
-    },
-    // 3 Outreach and writing: articles and pitches on two tiers, the placement on top
-    function (t) {
-      var bob = function (i) { return reduce.matches ? 0 : Math.max(0, Math.sin(t * 2 - i * 0.9)) * 0.04; };
-      ring({x: 0, y: 0, z: -0.04, n: 10, rOut: 1, rIn: 0.72, h: 0.18, rot: -t * 0.1, icons: [I.mail, I.chat, I.doc, I.globe, I.pencil], iconSize: 0.1});
-      ring({x: 0, y: 0, z: 0.14 + bob(1), n: 8, rOut: 0.68, rIn: 0.44, h: 0.16, rot: t * 0.15, icons: [I.doc, I.link, I.pencil, I.star], iconSize: 0.09});
-      cylinder({x: 0, y: 0, z: 0.3 + bob(2), r: 0.4, h: 0.18, hi: 1, fn: I.send});
-    },
-    // 4 Track and replace: a round chart of live links that keeps updating; the link in the middle
-    function (t, rot) {
-      ring({x: 0, y: 0, z: -0.04, n: 1, rOut: 1.02, rIn: 0.55, h: 0.07, rot: 0, gap: 0});
-      ring({x: 0, y: 0, z: 0.03, n: 16, rOut: 0.98, rIn: 0.74, rot: rot * 0.5, gap: 5 * Math.PI / 180,
-        h: function (i) { return 0.06 + (0.5 + 0.5 * Math.sin(t * 1.3 + i * 0.8)) * 0.36 * (0.4 + (i % 5) / 6); },
-        lift: function (i) { return pulse(t, i, 16, 2) * 0.6; }});
-      cylinder({x: 0, y: 0, z: 0.03, r: 0.4, h: 0.12, hi: 1, yellow: true, fn: I.link});
-    }
-  ];
-
-  /* scroll position -> continuous step progress */
-  var GAPZ = 0.36, progress = 0, target = 0;
+  var progress = 0, target = 0;
   function measure() {
-    // one column (phones): the ring sits on top, so centre the steps in the space under it
-    var mid = oneCol.matches ? (box.getBoundingClientRect().bottom + window.innerHeight) / 2 : window.innerHeight / 2;
+    // one column (phones): the stage sits on top, so centre the steps in the space under it
+    var mid = oneCol.matches ? box.getBoundingClientRect().bottom + (window.innerHeight - box.getBoundingClientRect().bottom) * 0.4 : window.innerHeight / 2;
     var c = steps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
     var p = 0;
     if (mid <= c[0]) p = 0;
     else if (mid >= c[c.length - 1]) p = c.length - 1;
     else for (var i = 0; i < c.length - 1; i++) if (mid >= c[i] && mid <= c[i + 1]) { p = i + (mid - c[i]) / (c[i + 1] - c[i]); break; }
-    var base = Math.floor(p), f = p - base, hold = 0.22;
+    var base = Math.floor(p), f = p - base, hold = 0.25;
     target = base + (f < hold ? 0 : f > 1 - hold ? 1 : (f - hold) / (1 - 2 * hold));
     var act = Math.round(target);
     steps.forEach(function (s, i) { s.classList.toggle('is-active', i === act); });
   }
-  function draw(now) {
-    var t = reduce.matches ? 0 : now / 1000, rot = -Math.PI / 2 + t * 0.12;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, Hc);
-    for (var i = LAYERS.length - 1; i >= 0; i--) {
-      var d = i - progress;
-      if (d > 2.3 || d < -1) continue;
-      if (d >= 0) { Z0 = -d * GAPZ; SOLID = Math.max(0, 1 - d); LAYER_A = d <= 1 ? 1 - d * 0.55 : Math.max(0, 0.45 - (d - 1) * 0.32); }
-      else { Z0 = -d * GAPZ * 1.6; SOLID = 1; LAYER_A = Math.max(0, 1 + d * 1.8); }
-      if (LAYER_A <= 0.01) continue;
-      LAYERS[i](t, rot);
+  function place() {
+    cards.forEach(function (el, i) {
+      var d = i - progress, y, z, o, s;
+      if (d >= 0) { y = d * 44; z = -d * 80; s = 1 - d * 0.05; o = d <= 1 ? 1 - d * 0.35 : Math.max(0, 0.65 - (d - 1) * 0.45); }
+      else { y = d * 170; z = -d * 60; s = 1; o = Math.max(0, 1 + d * 1.7); }
+      el.style.transform = 'translate(-50%,-50%) translate3d(0,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateX(24deg) rotateZ(-7deg) scale(' + (s * fit).toFixed(4) + ')';
+      el.style.opacity = o.toFixed(3);
+      el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      el.style.zIndex = String(50 - Math.round(d * 10));
+      el.classList.toggle('is-ghost', d > 0.5);
+    });
+    // the card in front plays its story; it starts again each time it comes back to the front
+    var now = Math.abs(progress - Math.round(progress)) < 0.3 ? Math.round(progress) : -1;
+    if (now !== on) {
+      cards.forEach(function (el, i) { el.classList.toggle('is-on', i === now); });
+      on = now;
     }
-    ctx.globalAlpha = 1; Z0 = 0; SOLID = 1; LAYER_A = 1;
   }
   var running = false, last = 0;
-  function loop(now) {
+  function loop(t) {
     if (!running) return;
     requestAnimationFrame(loop);
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.min(0.05, (t - last) / 1000); last = t;
     measure();
-    progress += (target - progress) * (reduce.matches ? 1 : 1 - Math.pow(0.0025, dt));
+    progress += (target - progress) * (reduce.matches ? 1 : 1 - Math.pow(0.003, dt));
     if (Math.abs(target - progress) < 0.0005) progress = target;
-    draw(now);
+    place();
   }
-  if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); draw(performance.now()); }).observe(canvas);
-  else window.addEventListener('resize', function () { resize(); draw(performance.now()); });
+  window.addEventListener('resize', function () { resize(); place(); });
   resize();
   if (steps[0]) steps[0].classList.add('is-active');
-  draw(performance.now());
+  place();
   new IntersectionObserver(function (e) {
     if (e[0].isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
     if (!e[0].isIntersecting) running = false;
